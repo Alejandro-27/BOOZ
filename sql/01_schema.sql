@@ -81,6 +81,7 @@ create table if not exists public.store_config (
   policies     text,
   brand_colors jsonb not null default
                '{"primary":"#1A1A1A","secondary":"#8B5E3C","accent":"#D4AF37"}'::jsonb,
+  available_colors jsonb not null default '[]'::jsonb,
   updated_at   timestamptz not null default now()
 );
 

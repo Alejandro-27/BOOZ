@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export const claseInput =
-  "w-full rounded-sm border border-stone-300 bg-white px-3 py-2.5 text-sm text-carbon outline-none transition-all duration-200 focus:border-terracota focus:ring-2 focus:ring-terracota/15 disabled:opacity-60";
+  "w-full rounded-sm border border-stone-300 bg-white px-3 py-2.5 text-sm text-carbon outline-none transition-all duration-200 placeholder:text-stone-400 focus:border-terracota focus:ring-2 focus:ring-terracota/15 disabled:opacity-60";
 
 /** Píldora de estado para los listados del panel. */
 export const claseBadge =
@@ -17,19 +17,30 @@ interface Props {
   htmlFor?: string;
   error?: string;
   ayuda?: string;
+  /** Marca el label con `*` terracota; no cambia la validación. */
+  required?: boolean;
   className?: string;
   children: ReactNode;
 }
 
 /** Campo de formulario con etiqueta, ayuda y error accesibles. */
-export function Campo({ etiqueta, htmlFor, error, ayuda, className, children }: Props) {
+export function Campo({ etiqueta, htmlFor, error, ayuda, required, className, children }: Props) {
   return (
     <div className={cn("space-y-1.5", className)}>
       <label
         htmlFor={htmlFor}
-        className="block text-xs font-medium uppercase tracking-[0.15em] text-carbon/70"
+        className={cn(
+          "block text-xs font-medium uppercase tracking-[0.15em]",
+          // Con error el label se tiñe para que el campo se ubique de un vistazo
+          error ? "text-terracota" : "text-carbon/70",
+        )}
       >
         {etiqueta}
+        {required && (
+          <span className="ml-0.5 text-terracota" aria-hidden>
+            *
+          </span>
+        )}
       </label>
       {children}
       {error ? (

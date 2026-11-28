@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { productColorSchema } from "./product.schema";
 
 const hexColorSchema = z
   .string()
@@ -27,6 +28,8 @@ export const updateStoreConfigSchema = z.object({
   city: z.string().max(100).nullable().optional(),
   policies: z.string().max(5000).nullable().optional(),
   brand_colors: brandColorsSchema.optional(),
+  /** Colores personalizados que el admin agrega desde el formulario de producto. */
+  available_colors: z.array(productColorSchema).optional(),
 });
 
 export type UpdateStoreConfigInput = z.infer<typeof updateStoreConfigSchema>;

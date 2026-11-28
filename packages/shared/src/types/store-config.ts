@@ -1,3 +1,5 @@
+import type { ProductColor } from "./product";
+
 /** Colores de marca usados para theming del sitio. */
 export interface BrandColors {
   primary: string;
@@ -20,4 +22,6 @@ export interface StoreConfig {
   /** Políticas de envío, devolución y garantía en texto libre. */
   policies: string | null;
   brand_colors: BrandColors;
+  /** Colores personalizados agregados por el admin; la base arranca con []. */
+  available_colors: ProductColor[];
 }

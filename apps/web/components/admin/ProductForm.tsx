@@ -15,13 +15,17 @@ import {
   Info,
   Loader2,
   Palette,
+  Plus,
   Ruler,
   Wand2,
+  X,
 } from "lucide-react";
 import {
+  actualizarConfiguracion,
   actualizarProducto,
   crearProducto,
   listarCategoriasAdmin,
+  obtenerConfiguracion,
 } from "@/lib/api-admin";
 import type { ProductoConCategoria } from "@/lib/api";
 import { COLORES, TALLAS } from "@/lib/constantes";
@@ -79,6 +83,27 @@ export function ProductForm({ producto }: Props) {
     queryFn: listarCategoriasAdmin,
   });
 
+  // Colores personalizados persistidos en store_config; la base es COLORES.
+  const { data: configuracion } = useQuery({
+    queryKey: ["configuracion-admin"],
+    queryFn: obtenerConfiguracion,
+  });
+  const personalizados = configuracion?.available_colors ?? [];
+  const listaColores = [
+    ...COLORES.map((color) => ({ name: color.nombre, hex: color.hex, personalizado: false })),
+    ...personalizados.map((color) => ({ ...color, personalizado: true })),
+  ];
+
+  const [nuevoColor, setNuevoColor] = useState("");
+  const [nuevoHex, setNuevoHex] = useState("#808080");
+
+  const guardarColores = useMutation({
+    mutationFn: (coloresDisponibles: ProductColor[]) =>
+      actualizarConfiguracion({ available_colors: coloresDisponibles }),
+    onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["configuracion-admin"] }),
+    onError: () => avisar("error", "No se pudieron guardar los colores."),
+  });
+
   const form = useForm<EntradaProducto, unknown, SalidaProducto>({
     resolver: zodResolver(esquemaProducto),
     defaultValues: valoresIniciales(producto),
@@ -121,6 +146,38 @@ export function ProductForm({ producto }: Props) {
     );
   };
 
+  /** Agrega un color personalizado: lo persiste y lo selecciona de una vez. */
+  const agregarColor = () => {
+    const nombreColor = nuevoColor.trim();
+
+    if (!nombreColor) return;
+    if (listaColores.some((color) => color.name.toLowerCase() === nombreColor.toLowerCase())) {
+      avisar("aviso", "Ese color ya existe.");
+      return;
+    }
+
+    const color: ProductColor = { name: nombreColor, hex: nuevoHex };
+    guardarColores.mutate([...personalizados, color]);
+    form.setValue("colors", [...colores, color], { shouldValidate: true });
+    setNuevoColor("");
+  };
+
+  /** Quita un color personalizado de la lista y de la selección actual. */
+  const eliminarColor = (nombreColor: string) => {
+    guardarColores.mutate(
+      personalizados.filter((color) => color.name !== nombreColor),
+      { onSuccess: () => avisar("exito", "Color eliminado.") },
+    );
+
+    if (colores.some((color) => color.name === nombreColor)) {
+      form.setValue(
+        "colors",
+        colores.filter((color) => color.name !== nombreColor),
+        { shouldValidate: true },
+      );
+    }
+  };
+
   const errores = form.formState.errors;
 
   return (
@@ -141,8 +198,13 @@ export function ProductForm({ producto }: Props) {
         titulo="Información básica"
         icono={<Info className="size-4 text-terracota" aria-hidden />}
       >
-        <Campo etiqueta="Nombre" htmlFor="name" error={errores.name?.message}>
-          <input id="name" {...form.register("name")} className={claseInput} />
+        <Campo etiqueta="Nombre" htmlFor="name" error={errores.name?.message} required>
+          <input
+            id="name"
+            {...form.register("name")}
+            placeholder="Ej: Oxford Negro Clásico"
+            className={claseInput}
+          />
         </Campo>
 
         <Campo
@@ -150,9 +212,15 @@ export function ProductForm({ producto }: Props) {
           htmlFor="slug"
           error={errores.slug?.message}
           ayuda="Se usa en la URL del producto."
+          required
         >
           <div className="flex gap-2">
-            <input id="slug" {...form.register("slug")} className={claseInput} />
+            <input
+              id="slug"
+              {...form.register("slug")}
+              placeholder="ej: oxford-negro-clasico"
+              className={claseInput}
+            />
             <button
               type="button"
               onClick={() =>
@@ -167,14 +235,20 @@ export function ProductForm({ producto }: Props) {
         </Campo>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <Campo etiqueta="SKU" htmlFor="sku" error={errores.sku?.message}>
-            <input id="sku" {...form.register("sku")} className={claseInput} />
+          <Campo etiqueta="SKU" htmlFor="sku" error={errores.sku?.message} required>
+            <input
+              id="sku"
+              {...form.register("sku")}
+              placeholder="Ej: OXF-NEG-38"
+              className={claseInput}
+            />
           </Campo>
 
           <Campo
             etiqueta="Categoría"
             htmlFor="category_id"
             error={errores.category_id?.message}
+            required
           >
             <select id="category_id" {...form.register("category_id")} className={claseInput}>
               <option value="">Selecciona una categoría</option>
@@ -221,13 +295,14 @@ export function ProductForm({ producto }: Props) {
             etiqueta="Precio (COP)"
             htmlFor="price"
             error={errores.price?.message}
-            ayuda="Ej: 1899.00"
+            required
           >
             <input
               id="price"
               type="text"
               inputMode="decimal"
               {...form.register("price")}
+              placeholder="Ej: 1899.00"
               className={claseInput}
             />
           </Campo>
@@ -243,6 +318,7 @@ export function ProductForm({ producto }: Props) {
               type="text"
               inputMode="decimal"
               {...form.register("sale_price")}
+              placeholder="Ej: 1599.00"
               className={claseInput}
             />
           </Campo>
@@ -258,6 +334,7 @@ export function ProductForm({ producto }: Props) {
               type="text"
               inputMode="numeric"
               {...form.register("stock")}
+              placeholder="Ej: 15"
               className={claseInput}
             />
           </Campo>
@@ -277,6 +354,7 @@ export function ProductForm({ producto }: Props) {
             id="short_description"
             rows={2}
             {...form.register("short_description")}
+            placeholder="Ej: Zapato de cuero pulido con suela antideslizante"
             className={claseInput}
           />
         </Campo>
@@ -290,12 +368,18 @@ export function ProductForm({ producto }: Props) {
             id="long_description"
             rows={5}
             {...form.register("long_description")}
+            placeholder="Ej: Confeccionado en cuero vacuno de primera calidad, ideal para ocasiones formales..."
             className={claseInput}
           />
         </Campo>
 
         <Campo etiqueta="Material" htmlFor="material" error={errores.material?.message}>
-          <input id="material" {...form.register("material")} className={claseInput} />
+          <input
+            id="material"
+            {...form.register("material")}
+            placeholder="Ej: Cuero vacuno"
+            className={claseInput}
+          />
         </Campo>
       </Seccion>
 
@@ -328,31 +412,75 @@ export function ProductForm({ producto }: Props) {
         icono={<Palette className="size-4 text-terracota" aria-hidden />}
       >
         <div className="flex flex-wrap gap-2">
-          {COLORES.map((color) => {
-            const activo = colores.some((valor) => valor.name === color.nombre);
+          {listaColores.map((color) => {
+            const activo = colores.some((valor) => valor.name === color.name);
             return (
-              <button
-                key={color.nombre}
-                type="button"
-                onClick={() => alternarColor({ name: color.nombre, hex: color.hex })}
-                aria-pressed={activo}
-                className={cn(
-                  "flex items-center gap-2 rounded-sm border px-3 py-2 text-sm transition-all duration-200 active:scale-[0.98]",
-                  activo
-                    ? "border-terracota bg-terracota/10 font-medium text-terracota"
-                    : "border-stone-300 hover:border-stone-400 hover:bg-stone-50",
+              <span key={color.name} className="group relative">
+                <button
+                  type="button"
+                  onClick={() => alternarColor({ name: color.name, hex: color.hex })}
+                  aria-pressed={activo}
+                  className={cn(
+                    "flex items-center gap-2 rounded-sm border px-3 py-2 text-sm transition-all duration-200 active:scale-[0.98]",
+                    activo
+                      ? "border-terracota bg-terracota/10 font-medium text-terracota"
+                      : "border-stone-300 hover:border-stone-400 hover:bg-stone-50",
+                  )}
+                >
+                  <span
+                    className="size-4 rounded-full border border-carbon/20"
+                    style={{ backgroundColor: color.hex }}
+                    aria-hidden
+                  />
+                  {color.name}
+                  {activo && <Check className="size-3.5" aria-hidden />}
+                </button>
+                {color.personalizado && (
+                  <button
+                    type="button"
+                    onClick={() => eliminarColor(color.name)}
+                    aria-label={`Eliminar el color ${color.name}`}
+                    className="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full border border-stone-300 bg-white text-stone-500 opacity-0 shadow-sm transition-all duration-200 hover:border-terracota hover:text-terracota focus-visible:opacity-100 group-hover:opacity-100 max-sm:opacity-100"
+                  >
+                    <X className="size-3" aria-hidden />
+                  </button>
                 )}
-              >
-                <span
-                  className="size-4 rounded-full border border-carbon/20"
-                  style={{ backgroundColor: color.hex }}
-                  aria-hidden
-                />
-                {color.nombre}
-                {activo && <Check className="size-3.5" aria-hidden />}
-              </button>
+              </span>
             );
           })}
+        </div>
+
+        {/* En móvil el input ocupa el ancho disponible y el botón queda al final. */}
+        <div className="flex items-center gap-2">
+          <input
+            type="color"
+            value={nuevoHex}
+            onChange={(evento) => setNuevoHex(evento.target.value)}
+            aria-label="Tono del nuevo color"
+            className="h-9 w-11 shrink-0 cursor-pointer rounded-lg border border-stone-300 bg-white p-1"
+          />
+          <input
+            type="text"
+            value={nuevoColor}
+            onChange={(evento) => setNuevoColor(evento.target.value)}
+            onKeyDown={(evento) => {
+              if (evento.key === "Enter") {
+                evento.preventDefault();
+                agregarColor();
+              }
+            }}
+            placeholder="Agregar color..."
+            className="w-full min-w-0 rounded-lg border border-stone-300 px-3 py-1.5 text-sm outline-none transition-all duration-200 placeholder:text-stone-400 focus:border-terracota focus:ring-2 focus:ring-terracota/15 sm:w-44"
+          />
+          <button
+            type="button"
+            onClick={agregarColor}
+            disabled={guardarColores.isPending}
+            aria-label="Agregar color"
+            className="grid size-8 shrink-0 place-items-center rounded-lg bg-terracota text-white transition-all duration-200 hover:brightness-110 active:scale-[0.95] disabled:opacity-60"
+          >
+            <Plus className="size-4" aria-hidden />
+          </button>
         </div>
       </Seccion>
 
@@ -369,7 +497,8 @@ export function ProductForm({ producto }: Props) {
         />
       </Seccion>
 
-      <div className="flex flex-col gap-3 border-t border-stone-200 pt-5 sm:flex-row sm:justify-end">
+      <div className="flex flex-col gap-3 border-t border-stone-200 pt-5 sm:flex-row sm:items-center sm:justify-end">
+        <p className="text-xs text-stone-500 sm:mr-auto">* Campos obligatorios</p>
         <Link
           href="/admin/productos"
           className="rounded-sm border border-stone-300 bg-white px-6 py-3 text-center text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300 ease-out hover:border-carbon hover:shadow-sm active:scale-[0.98]"
