@@ -1,12 +1,12 @@
 {
     "schema_version": 2,
-    "commit": "b5318e7a46989483cfd4996a27b42aba903cb595",
-    "indexed_at": "2026-11-28T19:59:47Z",
+    "commit": "00665d65d3faf8df6f2a983d206f73f1705c9cb9",
+    "indexed_at": "2026-11-28T20:00:22Z",
     "project": "home-alejandro-Trabajos-shoes",
     "nodes": 20418,
     "edges": 45713,
     "original_size": 71303168,
-    "compressed_size": 11563438,
+    "compressed_size": 11420495,
     "compression_level": 3,
     "reconcile_basis": "git-clean-head"
 }
