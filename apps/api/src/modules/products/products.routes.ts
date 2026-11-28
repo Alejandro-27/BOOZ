@@ -1,13 +1,16 @@
 import type { FastifyInstance } from "fastify";
 import { supabaseAdmin } from "../../config/database";
 import { requireAuth } from "../auth/auth.middleware";
+import { UploadService } from "../upload/upload.service";
 import { ProductsController } from "./products.controller";
 import { ProductsRepository } from "./products.repository";
 import { ProductsService } from "./products.service";
 
 /** Composición del módulo: repository → service → controller. */
 function crearControlador(): ProductsController {
-  return new ProductsController(new ProductsService(new ProductsRepository(supabaseAdmin)));
+  return new ProductsController(
+    new ProductsService(new ProductsRepository(supabaseAdmin), new UploadService()),
+  );
 }
 
 export async function productsRoutes(app: FastifyInstance) {

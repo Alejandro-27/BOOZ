@@ -1,4 +1,7 @@
+import type { ProductImage } from "@zapateria/shared";
 import { generarSlug } from "../../shared/utils";
+import type { UploadService } from "../upload/upload.service";
+import { extraerPublicId } from "../upload/upload.utils";
 import { InvalidPriceError, ProductNotFoundError } from "./products.errors";
 import type { ProductsRepository } from "./products.repository";
 import type {
@@ -11,7 +14,10 @@ import type {
 
 /** Reglas de negocio del catálogo. No conoce HTTP ni Supabase. */
 export class ProductsService {
-  constructor(private readonly repositorio: ProductsRepository) {}
+  constructor(
+    private readonly repositorio: ProductsRepository,
+    private readonly imagenes: UploadService,
+  ) {}
 
   /** Catálogo público: solo productos activos. */
   obtenerTodos(filtros: ProductFilters = {}): Promise<Product[]> {
@@ -59,7 +65,17 @@ export class ProductsService {
 
     this.validarPrecio(precioFinal, ofertaFinal);
 
-    return this.repositorio.update(id, input);
+    const actualizado = await this.repositorio.update(id, input);
+
+    // Después de guardar: lo que la base ya no referencia se borra del storage.
+    if (input.images) {
+      const vigentes = new Set(input.images.map((imagen) => imagen.url));
+      await this.borrarImagenes(
+        existente.images.filter((imagen) => !vigentes.has(imagen.url)),
+      );
+    }
+
+    return actualizado;
   }
 
   async eliminar(id: string): Promise<void> {
@@ -70,6 +86,20 @@ export class ProductsService {
     }
 
     await this.repositorio.delete(id);
+    await this.borrarImagenes(existente.images);
+  }
+
+  /** Borra en Cloudinary; ignora URLs externas y fallos (quedan en el log). */
+  private async borrarImagenes(imagenes: ProductImage[]): Promise<void> {
+    const publicIds = [
+      ...new Set(
+        imagenes
+          .map((imagen) => extraerPublicId(imagen.url))
+          .filter((publicId): publicId is string => publicId !== null),
+      ),
+    ];
+
+    await Promise.all(publicIds.map((publicId) => this.imagenes.eliminar(publicId)));
   }
 
   private validarPrecio(precio: number, oferta: number | null): void {
