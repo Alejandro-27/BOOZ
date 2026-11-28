@@ -68,8 +68,18 @@ export function CategoryForm({ categoria, onTerminado }: Props) {
     >
       {error && <Alerta>{error}</Alerta>}
 
-      <Campo etiqueta="Nombre" htmlFor="categoria-nombre" error={errores.name?.message}>
-        <input id="categoria-nombre" {...form.register("name")} className={claseInput} />
+      <Campo
+        etiqueta="Nombre"
+        htmlFor="categoria-nombre"
+        error={errores.name?.message}
+        required
+      >
+        <input
+          id="categoria-nombre"
+          {...form.register("name")}
+          placeholder="Ej: Zapatos Formales"
+          className={claseInput}
+        />
       </Campo>
 
       <Campo
@@ -77,9 +87,15 @@ export function CategoryForm({ categoria, onTerminado }: Props) {
         htmlFor="categoria-slug"
         error={errores.slug?.message}
         ayuda="Se usa en la URL del catálogo."
+        required
       >
         <div className="flex gap-2">
-          <input id="categoria-slug" {...form.register("slug")} className={claseInput} />
+          <input
+            id="categoria-slug"
+            {...form.register("slug")}
+            placeholder="ej: zapatos-formales"
+            className={claseInput}
+          />
           <button
             type="button"
             onClick={() =>
@@ -103,6 +119,7 @@ export function CategoryForm({ categoria, onTerminado }: Props) {
             id="categoria-orden"
             type="number"
             min={0}
+            placeholder="Ej: 1 (aparece primero)"
             {...form.register("display_order", { valueAsNumber: true })}
             className={claseInput}
           />
@@ -120,7 +137,8 @@ export function CategoryForm({ categoria, onTerminado }: Props) {
         </div>
       </div>
 
-      <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-end">
+        <p className="text-xs text-stone-500 sm:mr-auto">* Campos obligatorios</p>
         <button
           type="button"
           onClick={onTerminado}
