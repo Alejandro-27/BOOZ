@@ -16,6 +16,22 @@ const nextConfig: NextConfig = {
     imageSizes: [160, 256],
     remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
   },
+
+  // Los assets de Next.js (JS/CSS compilados) no cambian entre deploys salvo
+  // el hash del nombre de archivo, así que se pueden cachear por un año.
+  async headers() {
+    return [
+      {
+        source: "/_next/static/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
