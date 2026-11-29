@@ -10,6 +10,10 @@ import {
 } from "@/lib/api";
 import { urlCloudinary } from "@/lib/imagenes";
 
+// ISR: revalida cada 60 segundos. La ficha es la página de mayor conversión;
+// así Vercel la sirve estática entre revalidaciones sin golpear Render.
+export const revalidate = 60;
+
 interface Props {
   params: Promise<{ slug: string }>;
 }
