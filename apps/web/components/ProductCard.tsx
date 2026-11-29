@@ -31,6 +31,7 @@ export function ProductCard({ producto, prioritaria = false }: Props) {
                 src={imagen.url}
                 alt={imagen.alt || producto.name}
                 fill
+                loading={prioritaria ? undefined : "lazy"}
                 priority={prioritaria}
                 sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                 className={cn(
@@ -45,6 +46,7 @@ export function ProductCard({ producto, prioritaria = false }: Props) {
                   alt=""
                   aria-hidden
                   fill
+                  loading="lazy"
                   sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                   className="object-cover opacity-0 transition-opacity duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-active:opacity-100"
                 />
