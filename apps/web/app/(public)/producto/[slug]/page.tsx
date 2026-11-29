@@ -53,16 +53,19 @@ export default async function ProductoPage({ params }: Props) {
   const { slug } = await params;
 
   let producto: ProductoConCategoria;
+  let configuracion: Awaited<ReturnType<typeof obtenerConfiguracionSegura>> = null;
   try {
-    producto = await obtenerProducto(slug);
+    // Producto y configuración son independientes: se consultan en paralelo.
+    [producto, configuracion] = await Promise.all([
+      obtenerProducto(slug),
+      obtenerConfiguracionSegura(),
+    ]);
   } catch (error) {
     if (error instanceof ErrorApi && error.estado === 404) {
       notFound();
     }
     throw error;
   }
-
-  const configuracion = await obtenerConfiguracionSegura();
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-10 sm:py-14">

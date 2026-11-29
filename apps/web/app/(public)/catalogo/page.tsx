@@ -48,25 +48,23 @@ export default async function CatalogoPage({ searchParams }: Props) {
   const precioMin = aCentavos(leerParametro(params, "precio_min"));
   const precioMax = aCentavos(leerParametro(params, "precio_max"));
 
-  // La consulta arranca antes de esperar las categorías: ambas van en paralelo.
-  // El catch se adjunta ya para que un fallo no quede sin manejar.
-  const datosProductos: Promise<ResultadoProductos> = obtenerProductos({
-    categoria,
-    talla,
-    color,
-    precioMin,
-    precioMax,
-  }).then(
-    (productos) => ({ productos, error: null }),
-    () => ({ productos: [], error: MENSAJE_ERROR }),
-  );
-
-  let categorias: Category[] = [];
-  try {
-    categorias = await obtenerCategorias();
-  } catch {
-    // Sin categorías la barra sigue sirviendo para talla, color y precio.
-  }
+  // Ambas consultas son independientes y arrancan en paralelo.
+  const [datosProductos, categorias] = await Promise.all([
+    obtenerProductos({
+      categoria,
+      talla,
+      color,
+      precioMin,
+      precioMax,
+    }).then(
+      (productos) => ({ productos, error: null }),
+      () => ({ productos: [], error: MENSAJE_ERROR }),
+    ),
+    obtenerCategorias().then(
+      (categoriasResultado) => categoriasResultado,
+      () => [] as Category[],
+    ),
+  ]);
 
   const clave = [categoria, talla, color, precioMin, precioMax].join("|");
 
@@ -89,7 +87,7 @@ export default async function CatalogoPage({ searchParams }: Props) {
 
       <section aria-label="Productos" className="mt-8">
         <Suspense key={clave} fallback={<SkeletonGrid />}>
-          <Listado datos={datosProductos} />
+          <Listado datos={Promise.resolve(datosProductos)} />
         </Suspense>
       </section>
     </div>
