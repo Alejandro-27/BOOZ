@@ -11,6 +11,10 @@ export const metadata: Metadata = {
   description: "Zapatos formales, casuales, de boda y botas para hombre.",
 };
 
+// ISR: revalida cada 30 segundos. Los cambios del panel se ven en el catálogo
+// público en menos de medio minuto sin pagar una petición a Render por visita.
+export const revalidate = 30;
+
 const MENSAJE_ERROR =
   "No pudimos cargar el catálogo en este momento. Intenta de nuevo en unos segundos.";
 
@@ -50,13 +54,16 @@ export default async function CatalogoPage({ searchParams }: Props) {
 
   // Ambas consultas son independientes y arrancan en paralelo.
   const [datosProductos, categorias] = await Promise.all([
-    obtenerProductos({
-      categoria,
-      talla,
-      color,
-      precioMin,
-      precioMax,
-    }).then(
+    obtenerProductos(
+      {
+        categoria,
+        talla,
+        color,
+        precioMin,
+        precioMax,
+      },
+      30,
+    ).then(
       (productos) => ({ productos, error: null }),
       () => ({ productos: [], error: MENSAJE_ERROR }),
     ),
