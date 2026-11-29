@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { AlertTriangle, ArrowRight, Package, Plus, Star, Tags } from "lucide-react";
 import { listarProductosAdmin } from "@/lib/api-admin";
 import { Alerta } from "@/components/admin/Campo";
+import { SkeletonDashboard } from "@/components/admin/SkeletonDashboard";
 
 export default function DashboardPage() {
   const {
@@ -65,21 +66,10 @@ export default function DashboardPage() {
         aria-busy={isLoading}
         className="grid gap-4 sm:grid-cols-3"
       >
-        {tarjetas.map(({ etiqueta, valor, detalle, icono: Icono }, indice) =>
-          isLoading ? (
-            <div
-              key={etiqueta}
-              aria-hidden
-              className="animate-pulse rounded-sm border border-stone-200 bg-tarjeta p-5 shadow-sm"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="mt-1 h-2.5 w-24 rounded-full bg-stone-200" />
-                <div className="size-10 rounded-full bg-stone-200" />
-              </div>
-              <div className="mt-4 h-9 w-16 rounded-sm bg-stone-200" />
-              <div className="mt-2 h-2.5 w-20 rounded-full bg-stone-200" />
-            </div>
-          ) : (
+        {isLoading ? (
+          <SkeletonDashboard />
+        ) : (
+          tarjetas.map(({ etiqueta, valor, detalle, icono: Icono }, indice) => (
             <article
               key={etiqueta}
               className="entrada-admin rounded-sm border border-stone-200 bg-tarjeta p-5 shadow-sm transition-shadow duration-300 ease-out hover:shadow-md"
@@ -96,7 +86,7 @@ export default function DashboardPage() {
               <p className="mt-4 font-display text-4xl tabular-nums">{valor}</p>
               <p className="mt-1 text-xs text-stone-500">{detalle}</p>
             </article>
-          ),
+          ))
         )}
       </section>
 
