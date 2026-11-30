@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ZoomIn, ZoomOut } from "lucide-react";
-import { useState, type MouseEvent } from "react";
+import { useState, type MouseEvent, type UIEvent } from "react";
 import type { ProductoConCategoria } from "@/lib/api";
 import { cn, formatearPrecio } from "@/lib/utils";
 
@@ -19,6 +19,7 @@ const claseBadge =
 export function ProductCard({ producto, prioritaria = false }: Props) {
   const [zoomActivo, setZoomActivo] = useState(false);
   const [origen, setOrigen] = useState("50% 50%");
+  const [imagenActiva, setImagenActiva] = useState(0);
 
   const imagenes = producto.images;
   const agotado = producto.status === "soldout" || producto.stock === 0;
@@ -26,6 +27,14 @@ export function ProductCard({ producto, prioritaria = false }: Props) {
     producto.sale_price !== null
       ? Math.round((1 - producto.sale_price / producto.price) * 100)
       : null;
+
+  /** El carrusel informa de la foto visible para los dots y el lector de pantalla. */
+  const alDeslizar = (evento: UIEvent<HTMLDivElement>) => {
+    const indice = Math.round(
+      evento.currentTarget.scrollLeft / evento.currentTarget.clientWidth,
+    );
+    setImagenActiva(indice);
+  };
 
   /** En desktop el zoom sigue al cursor (patrón Amazon/Nike). */
   const seguirCursor = (evento: MouseEvent<HTMLDivElement>) => {
@@ -47,7 +56,13 @@ export function ProductCard({ producto, prioritaria = false }: Props) {
           onMouseMove={seguirCursor}
         >
           {imagenes.length > 0 ? (
-            <div className="flex h-full w-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div
+              role="region"
+              aria-label={`Galería de ${producto.name}, ${imagenes.length} imágenes`}
+              aria-roledescription="carrusel"
+              onScroll={alDeslizar}
+              className="flex h-full w-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
               {imagenes.map((imagen, indice) => (
                 <div
                   key={`${imagen.url}-${indice}`}
@@ -82,6 +97,27 @@ export function ProductCard({ producto, prioritaria = false }: Props) {
             </div>
           )}
 
+          {imagenes.length > 1 && (
+            <>
+              {/* Degradado sutil para que los dots se lean sobre fotos claras. */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-linear-to-t from-black/30 to-transparent" />
+              <div className="pointer-events-none absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1.5">
+                {imagenes.map((_, indice) => (
+                  <span
+                    key={indice}
+                    className={cn(
+                      "h-1.5 rounded-full transition-all duration-300",
+                      indice === imagenActiva ? "w-4 bg-white" : "w-1.5 bg-white/50",
+                    )}
+                  />
+                ))}
+              </div>
+              <span className="sr-only" aria-live="polite">
+                Imagen {imagenActiva + 1} de {imagenes.length}
+              </span>
+            </>
+          )}
+
           <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-col items-start gap-2">
             {producto.status === "featured" && (
               <span className={cn(claseBadge, "text-carbon")}>Destacado</span>
@@ -101,11 +137,7 @@ export function ProductCard({ producto, prioritaria = false }: Props) {
                 evento.stopPropagation();
                 setZoomActivo((activo) => !activo);
               }}
-              aria-label={
-                zoomActivo
-                  ? `Alejar imagen de ${producto.name}`
-                  : `Acercar imagen de ${producto.name}`
-              }
+              aria-label={zoomActivo ? "Alejar imagen" : "Acercar imagen"}
               aria-pressed={zoomActivo}
               className="absolute bottom-3 right-3 z-10 grid size-9 place-items-center rounded-full bg-carbon/70 text-hueso backdrop-blur-md transition-colors hover:bg-carbon lg:hidden"
             >
