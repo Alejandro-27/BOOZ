@@ -112,8 +112,8 @@ export default function QrPage() {
         <p className="text-xs uppercase tracking-[0.3em] text-cuero">Difusión</p>
         <h1 className="mt-2 font-display text-3xl">Código QR</h1>
         <p className="mt-2 max-w-xl text-sm text-carbon/60">
-          Escanea para ver el catálogo BOOZ. Imprímelo en el escaparate, tarjetas o
-          etiquetas para que tus clientes abran la tienda con la cámara del teléfono.
+          Escanea para ver el catálogo BOOZ. Imprímelo en el escaparate, tarjetas o etiquetas para
+          que tus clientes abran la tienda con la cámara del teléfono.
         </p>
       </header>
 
@@ -139,8 +139,8 @@ export default function QrPage() {
           <div className="border border-carbon/10 bg-white p-4 text-sm text-carbon/60">
             <p className="font-medium text-carbon">Consejo de impresión</p>
             <p className="mt-1">
-              Usa al menos 3 cm de lado y deja un margen blanco alrededor. Prueba el QR
-              impreso con dos teléfonos antes de mandarlo a producción.
+              Usa al menos 3 cm de lado y deja un margen blanco alrededor. Prueba el QR impreso con
+              dos teléfonos antes de mandarlo a producción.
             </p>
           </div>
         </section>

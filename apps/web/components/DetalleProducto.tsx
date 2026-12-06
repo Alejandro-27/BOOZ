@@ -51,13 +51,13 @@ export function DetalleProducto({ producto, whatsapp }: Props) {
               )}
             </>
           ) : (
-            <span className="text-2xl font-medium text-carbon">{formatearPrecio(producto.price)}</span>
+            <span className="text-2xl font-medium text-carbon">
+              {formatearPrecio(producto.price)}
+            </span>
           )}
         </div>
 
-        <p className="mt-6 text-base leading-relaxed text-pizarra">
-          {producto.short_description}
-        </p>
+        <p className="mt-6 text-base leading-relaxed text-pizarra">{producto.short_description}</p>
 
         {producto.sizes.length > 0 && (
           <div className="mt-8">
@@ -67,9 +67,7 @@ export function DetalleProducto({ producto, whatsapp }: Props) {
                 <button
                   key={tallaDisponible}
                   type="button"
-                  onClick={() =>
-                    setTalla(talla === tallaDisponible ? null : tallaDisponible)
-                  }
+                  onClick={() => setTalla(talla === tallaDisponible ? null : tallaDisponible)}
                   aria-pressed={talla === tallaDisponible}
                   className={cn(
                     "min-w-11 rounded-full border px-3 py-2 text-sm transition-all duration-200 active:scale-[0.98]",

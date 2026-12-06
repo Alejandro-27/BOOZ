@@ -1,8 +1,4 @@
-import {
-  brandColorsSchema,
-  createProductSchema,
-  updateStoreConfigSchema,
-} from "@zapateria/shared";
+import { brandColorsSchema, createProductSchema, updateStoreConfigSchema } from "@zapateria/shared";
 import { z } from "zod";
 
 /**

@@ -25,10 +25,7 @@ export class ProductsController {
     return respuestaExitosa(reply, await this.servicio.obtenerTodosAdmin(filtros));
   }
 
-  async obtenerPorSlug(
-    request: FastifyRequest<{ Params: { slug: string } }>,
-    reply: FastifyReply,
-  ) {
+  async obtenerPorSlug(request: FastifyRequest<{ Params: { slug: string } }>, reply: FastifyReply) {
     const { slug } = this.validar(productSlugSchema, request.params, "Datos inválidos");
     return respuestaExitosa(reply, await this.servicio.obtenerPorSlug(slug));
   }
@@ -38,19 +35,13 @@ export class ProductsController {
     return respuestaExitosa(reply, await this.servicio.crear(datos), 201);
   }
 
-  async actualizar(
-    request: FastifyRequest<{ Params: { id: string } }>,
-    reply: FastifyReply,
-  ) {
+  async actualizar(request: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply) {
     const { id } = this.validar(productIdSchema, request.params, "Datos inválidos");
     const datos = this.validar(updateProductSchema, request.body, "Datos inválidos");
     return respuestaExitosa(reply, await this.servicio.actualizar(id, datos));
   }
 
-  async eliminar(
-    request: FastifyRequest<{ Params: { id: string } }>,
-    reply: FastifyReply,
-  ) {
+  async eliminar(request: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply) {
     const { id } = this.validar(productIdSchema, request.params, "Datos inválidos");
     await this.servicio.eliminar(id);
     return reply.code(204).send();

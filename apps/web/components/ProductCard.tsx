@@ -30,9 +30,7 @@ export function ProductCard({ producto, prioritaria = false }: Props) {
 
   /** El carrusel informa de la foto visible para los dots y el lector de pantalla. */
   const alDeslizar = (evento: UIEvent<HTMLDivElement>) => {
-    const indice = Math.round(
-      evento.currentTarget.scrollLeft / evento.currentTarget.clientWidth,
-    );
+    const indice = Math.round(evento.currentTarget.scrollLeft / evento.currentTarget.clientWidth);
     setImagenActiva(indice);
   };
 

@@ -32,11 +32,7 @@ export function Navbar({ nombreTienda, whatsapp }: Props) {
         className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4"
         aria-label="Navegación principal"
       >
-        <Link
-          href="/"
-          className="flex items-center gap-2.5"
-          onClick={() => setAbierto(false)}
-        >
+        <Link href="/" className="flex items-center gap-2.5" onClick={() => setAbierto(false)}>
           <Image
             src="/logo-128.webp"
             alt="BOOZ"

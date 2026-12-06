@@ -100,10 +100,7 @@ export function crearCategoria(datos: CreateCategoryInput): Promise<Category> {
   });
 }
 
-export function actualizarCategoria(
-  id: string,
-  datos: UpdateCategoryInput,
-): Promise<Category> {
+export function actualizarCategoria(id: string, datos: UpdateCategoryInput): Promise<Category> {
   return pedir<Category>(`/categories/${id}`, {
     method: "PUT",
     body: JSON.stringify(datos),
@@ -118,9 +115,7 @@ export function obtenerConfiguracion(): Promise<StoreConfig> {
   return pedir<StoreConfig>("/store-config");
 }
 
-export function actualizarConfiguracion(
-  datos: UpdateStoreConfigInput,
-): Promise<StoreConfig> {
+export function actualizarConfiguracion(datos: UpdateStoreConfigInput): Promise<StoreConfig> {
   return pedir<StoreConfig>("/store-config", {
     method: "PUT",
     body: JSON.stringify(datos),

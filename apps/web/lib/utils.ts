@@ -16,9 +16,7 @@ export function formatearPrecio(centavos: number): string {
 }
 
 /** Une dirección y ciudad sin repetir trozos ("Arauca, Colombia" + "Arauca"). */
-export function formatearUbicacion(
-  ...partes: (string | null | undefined)[]
-): string {
+export function formatearUbicacion(...partes: (string | null | undefined)[]): string {
   const trozos = partes
     .filter((parte): parte is string => Boolean(parte))
     .flatMap((parte) => parte.split(","))
@@ -38,4 +36,3 @@ export function generarSlug(texto: string): string {
     .replace(/^-+|-+$/g, "")
     .slice(0, 120);
 }
-

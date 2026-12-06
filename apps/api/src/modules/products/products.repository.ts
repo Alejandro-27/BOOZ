@@ -1,7 +1,12 @@
 import type { PostgrestError, SupabaseClient } from "@supabase/supabase-js";
 import { AppError, ValidationError } from "../../shared/errors";
 import { ProductSlugExistsError } from "./products.errors";
-import type { CreateProductData, Product, ProductFilters, UpdateProductInput } from "./products.types";
+import type {
+  CreateProductData,
+  Product,
+  ProductFilters,
+  UpdateProductInput,
+} from "./products.types";
 
 const SELECT_CON_CATEGORIA = "*, category:categories(id, name, slug)";
 
@@ -37,11 +42,7 @@ export class ProductsRepository {
       consulta = consulta.filter("sizes", "cs", JSON.stringify([filtros.talla]));
     }
     if (filtros.color) {
-      consulta = consulta.filter(
-        "colors",
-        "cs",
-        JSON.stringify([{ name: filtros.color }]),
-      );
+      consulta = consulta.filter("colors", "cs", JSON.stringify([{ name: filtros.color }]));
     }
     if (filtros.categoria) {
       const categoriaId = await this.buscarCategoriaId(filtros.categoria);
@@ -68,10 +69,7 @@ export class ProductsRepository {
   }
 
   async findBySlug(slug: string, incluirInactivos = false): Promise<Product | null> {
-    let consulta = this.cliente
-      .from("products")
-      .select(SELECT_CON_CATEGORIA)
-      .eq("slug", slug);
+    let consulta = this.cliente.from("products").select(SELECT_CON_CATEGORIA).eq("slug", slug);
 
     if (!incluirInactivos) {
       consulta = consulta.eq("is_active", true);
@@ -139,9 +137,7 @@ export class ProductsRepository {
   }
 
   async count(filtros: ProductFilters = {}): Promise<number> {
-    let consulta = this.cliente
-      .from("products")
-      .select("id", { count: "exact", head: true });
+    let consulta = this.cliente.from("products").select("id", { count: "exact", head: true });
 
     if (!filtros.incluir_inactivos) {
       consulta = consulta.eq("is_active", true);
@@ -159,11 +155,7 @@ export class ProductsRepository {
       consulta = consulta.filter("sizes", "cs", JSON.stringify([filtros.talla]));
     }
     if (filtros.color) {
-      consulta = consulta.filter(
-        "colors",
-        "cs",
-        JSON.stringify([{ name: filtros.color }]),
-      );
+      consulta = consulta.filter("colors", "cs", JSON.stringify([{ name: filtros.color }]));
     }
     if (filtros.categoria) {
       const categoriaId = await this.buscarCategoriaId(filtros.categoria);

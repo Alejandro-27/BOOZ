@@ -4,11 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Eye, EyeOff, Loader2, Pencil, Plus, Tags, Trash2 } from "lucide-react";
 import type { Category } from "@zapateria/shared";
-import {
-  actualizarCategoria,
-  eliminarCategoria,
-  listarCategoriasAdmin,
-} from "@/lib/api-admin";
+import { actualizarCategoria, eliminarCategoria, listarCategoriasAdmin } from "@/lib/api-admin";
 import { Alerta, claseBadge, claseBotonIcono } from "@/components/admin/Campo";
 import { useAviso } from "@/components/Toasts";
 import { CategoryForm } from "@/components/admin/CategoryForm";
@@ -39,7 +35,8 @@ export default function CategoriasPage() {
       void queryClient.invalidateQueries({ queryKey: ["categorias-admin"] });
     },
     onError: (fallo) => {
-      const mensaje = fallo instanceof Error ? fallo.message : "No se pudo actualizar la categoría.";
+      const mensaje =
+        fallo instanceof Error ? fallo.message : "No se pudo actualizar la categoría.";
       setError(mensaje);
       avisar("error", mensaje);
     },
@@ -97,10 +94,7 @@ export default function CategoriasPage() {
           <h2 className="border-b border-laton-fuerte pb-2 font-display text-xl">
             {editando ? "Editar categoría" : "Nueva categoría"}
           </h2>
-          <CategoryForm
-            categoria={editando ?? undefined}
-            onTerminado={cerrarFormulario}
-          />
+          <CategoryForm categoria={editando ?? undefined} onTerminado={cerrarFormulario} />
         </section>
       )}
 

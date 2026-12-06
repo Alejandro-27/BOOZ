@@ -1,0 +1,10 @@
+node_modules
+dist
+.next
+.turbo
+.agents
+.aider-desk
+.opencode
+pnpm-lock.yaml
+# Generado por Next; usa triple-slash reference por diseño
+next-env.d.ts

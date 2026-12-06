@@ -23,16 +23,12 @@ export async function productsRoutes(app: FastifyInstance) {
   );
 
   // Protegido
-  app.post("/", { preHandler: requireAuth }, (request, reply) =>
-    controlador.crear(request, reply),
-  );
+  app.post("/", { preHandler: requireAuth }, (request, reply) => controlador.crear(request, reply));
   app.put<{ Params: { id: string } }>("/:id", { preHandler: requireAuth }, (request, reply) =>
     controlador.actualizar(request, reply),
   );
-  app.delete<{ Params: { id: string } }>(
-    "/:id",
-    { preHandler: requireAuth },
-    (request, reply) => controlador.eliminar(request, reply),
+  app.delete<{ Params: { id: string } }>("/:id", { preHandler: requireAuth }, (request, reply) =>
+    controlador.eliminar(request, reply),
   );
 }
 

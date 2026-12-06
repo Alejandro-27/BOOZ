@@ -56,16 +56,10 @@ export default function DashboardPage() {
       </header>
 
       {error && (
-        <Alerta>
-          No pudimos cargar los indicadores. Revisa que la API esté disponible.
-        </Alerta>
+        <Alerta>No pudimos cargar los indicadores. Revisa que la API esté disponible.</Alerta>
       )}
 
-      <section
-        aria-label="Indicadores"
-        aria-busy={isLoading}
-        className="grid gap-4 sm:grid-cols-3"
-      >
+      <section aria-label="Indicadores" aria-busy={isLoading} className="grid gap-4 sm:grid-cols-3">
         {isLoading ? (
           <SkeletonDashboard />
         ) : (

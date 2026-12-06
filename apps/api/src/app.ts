@@ -36,10 +36,8 @@ export async function crearApp() {
       ));
 
   app.register(cors, {
-    origin: (
-      origen: string | undefined,
-      cb: (error: Error | null, permitido: boolean) => void,
-    ) => cb(null, origenValido(origen)),
+    origin: (origen: string | undefined, cb: (error: Error | null, permitido: boolean) => void) =>
+      cb(null, origenValido(origen)),
     credentials: true,
     // Sin esta lista, Fastify solo anuncia GET/HEAD/POST en el preflight y el
     // navegador bloquea las mutaciones del panel (PUT/PATCH/DELETE).

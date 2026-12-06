@@ -1,11 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { AppError } from "../../shared/errors";
 import { CategoryNotFoundError, CategorySlugExistsError } from "./categories.errors";
-import type {
-  Category,
-  CreateCategoryInput,
-  UpdateCategoryInput,
-} from "./categories.types";
+import type { Category, CreateCategoryInput, UpdateCategoryInput } from "./categories.types";
 
 /** Único lugar del módulo que conoce Supabase. */
 export class CategoriesRepository {
@@ -53,11 +49,7 @@ export class CategoriesRepository {
   }
 
   async create(input: CreateCategoryInput): Promise<Category> {
-    const { data, error } = await this.cliente
-      .from("categories")
-      .insert(input)
-      .select()
-      .single();
+    const { data, error } = await this.cliente.from("categories").insert(input).select().single();
 
     if (error) {
       if (error.code === "23505") {

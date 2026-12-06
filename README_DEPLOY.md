@@ -3,6 +3,7 @@
 Guía paso a paso para publicar la tienda **BOOZ Shoes**: **Supabase** (base de datos y auth), **Render** (API Fastify) y **Cloudflare Workers** (web Next.js).
 
 > Orden recomendado: Supabase → Render → Cloudflare. La web necesita la URL de la API y la API necesita el dominio final de la web para CORS, así que al terminar se ajusta `CORS_ORIGIN` y se vuelve a desplegar la API.
+
 ---
 
 ## 0. Requisitos y verificación local
@@ -53,16 +54,17 @@ pnpm build
    - **Environment**: Node 22 (Render lo toma de `engines` en `package.json`).
 3. Variables de entorno:
 
-   | Variable | Valor |
-   | --- | --- |
-   | `SUPABASE_URL` | URL del proyecto de Supabase |
-   | `SUPABASE_SERVICE_ROLE_KEY` | clave `service_role` (secreta) |
-   | `CLOUDINARY_CLOUD_NAME` | nombre del cloud de Cloudinary |
-   | `CLOUDINARY_API_KEY` | API key de Cloudinary |
-   | `CLOUDINARY_API_SECRET` | API secret de Cloudinary |
-   | `CORS_ORIGIN` | dominio final de la web, sin barra final (ej. `https://booz.tu-subdomain.workers.dev`) |
+   | Variable                    | Valor                                                                                  |
+   | --------------------------- | -------------------------------------------------------------------------------------- |
+   | `SUPABASE_URL`              | URL del proyecto de Supabase                                                           |
+   | `SUPABASE_SERVICE_ROLE_KEY` | clave `service_role` (secreta)                                                         |
+   | `CLOUDINARY_CLOUD_NAME`     | nombre del cloud de Cloudinary                                                         |
+   | `CLOUDINARY_API_KEY`        | API key de Cloudinary                                                                  |
+   | `CLOUDINARY_API_SECRET`     | API secret de Cloudinary                                                               |
+   | `CORS_ORIGIN`               | dominio final de la web, sin barra final (ej. `https://booz.tu-subdomain.workers.dev`) |
 
    `PORT` lo inyecta Render automáticamente; no lo definas.
+
 4. Despliega y verifica `https://<api>.onrender.com/health`. Debe responder `200`.
 
 > `CORS_ORIGIN` admite varios orígenes separados por comas, útil para probar el dominio de producción y uno de preview.
@@ -88,15 +90,16 @@ pnpm build
      ```
 3. Variables de entorno (aplican al build y al runtime):
 
-   | Variable | Valor |
-   | --- | --- |
-   | `NEXT_PUBLIC_API_URL` | URL pública de la API en Render |
-   | `NEXT_PUBLIC_SUPABASE_URL` | URL del proyecto de Supabase |
-   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | clave `anon public` |
-   | `NEXT_PUBLIC_SITE_URL` | dominio final de la web (ej. `https://booz.tudominio.com`) |
-   | `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | nombre del cloud de Cloudinary |
+   | Variable                            | Valor                                                      |
+   | ----------------------------------- | ---------------------------------------------------------- |
+   | `NEXT_PUBLIC_API_URL`               | URL pública de la API en Render                            |
+   | `NEXT_PUBLIC_SUPABASE_URL`          | URL del proyecto de Supabase                               |
+   | `NEXT_PUBLIC_SUPABASE_ANON_KEY`     | clave `anon public`                                        |
+   | `NEXT_PUBLIC_SITE_URL`              | dominio final de la web (ej. `https://booz.tudominio.com`) |
+   | `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | nombre del cloud de Cloudinary                             |
 
    Las variables `NEXT_PUBLIC_*` se incrustan en el bundle **durante el build**: si cambias una, vuelve a desplegar.
+
 4. Asigna un dominio (Workers → Settings → Domains & Routes). Usa ese mismo valor en `NEXT_PUBLIC_SITE_URL`.
 
 ### Opción B — Desde tu equipo

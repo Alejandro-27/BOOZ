@@ -29,11 +29,7 @@ import {
 } from "@/lib/api-admin";
 import type { ProductoConCategoria } from "@/lib/api";
 import { COLORES, TALLAS } from "@/lib/constantes";
-import {
-  esquemaProducto,
-  type EntradaProducto,
-  type SalidaProducto,
-} from "@/lib/esquemas-admin";
+import { esquemaProducto, type EntradaProducto, type SalidaProducto } from "@/lib/esquemas-admin";
 import { cn, generarSlug } from "@/lib/utils";
 import { Alerta, Campo, claseInput } from "./Campo";
 import { useAviso } from "@/components/Toasts";
@@ -223,9 +219,7 @@ export function ProductForm({ producto }: Props) {
             />
             <button
               type="button"
-              onClick={() =>
-                form.setValue("slug", generarSlug(nombre), { shouldValidate: true })
-              }
+              onClick={() => form.setValue("slug", generarSlug(nombre), { shouldValidate: true })}
               className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-stone-300 bg-white px-3 text-xs font-medium transition-all duration-200 hover:border-carbon hover:bg-stone-50 active:scale-[0.98]"
             >
               <Wand2 className="size-3.5" aria-hidden />
@@ -291,12 +285,7 @@ export function ProductForm({ producto }: Props) {
         icono={<BadgeDollarSign className="size-4 text-terracota" aria-hidden />}
       >
         <div className="grid gap-4 sm:grid-cols-3">
-          <Campo
-            etiqueta="Precio (COP)"
-            htmlFor="price"
-            error={errores.price?.message}
-            required
-          >
+          <Campo etiqueta="Precio (COP)" htmlFor="price" error={errores.price?.message} required>
             <input
               id="price"
               type="text"
@@ -407,10 +396,7 @@ export function ProductForm({ producto }: Props) {
         </div>
       </Seccion>
 
-      <Seccion
-        titulo="Colores"
-        icono={<Palette className="size-4 text-terracota" aria-hidden />}
-      >
+      <Seccion titulo="Colores" icono={<Palette className="size-4 text-terracota" aria-hidden />}>
         <div className="flex flex-wrap gap-2">
           {listaColores.map((color) => {
             const activo = colores.some((valor) => valor.name === color.name);
@@ -484,10 +470,7 @@ export function ProductForm({ producto }: Props) {
         </div>
       </Seccion>
 
-      <Seccion
-        titulo="Imágenes"
-        icono={<Images className="size-4 text-terracota" aria-hidden />}
-      >
+      <Seccion titulo="Imágenes" icono={<Images className="size-4 text-terracota" aria-hidden />}>
         <ImageUploader
           imagenes={imagenes}
           nombreProducto={nombre || "Producto"}

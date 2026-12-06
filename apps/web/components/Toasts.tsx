@@ -47,9 +47,15 @@ export function ProveedorAvisos({ children }: { children: ReactNode }) {
               aviso.tipo === "aviso" && "border-l-pizarra text-carbon",
             )}
           >
-            {aviso.tipo === "exito" && <Check className="mt-0.5 size-4 shrink-0" strokeWidth={1.5} aria-hidden />}
-            {aviso.tipo === "error" && <AlertCircle className="mt-0.5 size-4 shrink-0" strokeWidth={1.5} aria-hidden />}
-            {aviso.tipo === "aviso" && <Info className="mt-0.5 size-4 shrink-0" strokeWidth={1.5} aria-hidden />}
+            {aviso.tipo === "exito" && (
+              <Check className="mt-0.5 size-4 shrink-0" strokeWidth={1.5} aria-hidden />
+            )}
+            {aviso.tipo === "error" && (
+              <AlertCircle className="mt-0.5 size-4 shrink-0" strokeWidth={1.5} aria-hidden />
+            )}
+            {aviso.tipo === "aviso" && (
+              <Info className="mt-0.5 size-4 shrink-0" strokeWidth={1.5} aria-hidden />
+            )}
             <span>{aviso.mensaje}</span>
           </div>
         ))}

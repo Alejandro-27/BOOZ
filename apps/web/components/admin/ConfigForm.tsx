@@ -72,7 +72,8 @@ export function ConfigForm() {
       void queryClient.invalidateQueries({ queryKey: ["configuracion-admin"] });
     },
     onError: (fallo) => {
-      const mensaje = fallo instanceof Error ? fallo.message : "No se pudo guardar la configuración.";
+      const mensaje =
+        fallo instanceof Error ? fallo.message : "No se pudo guardar la configuración.";
       setError(mensaje);
       avisar("error", mensaje);
     },
@@ -99,13 +100,15 @@ export function ConfigForm() {
     >
       {error && <Alerta>{error}</Alerta>}
       {guardado && (
-        <p role="status" className="border border-green-700/30 bg-green-50 px-3 py-2 text-sm text-green-800">
+        <p
+          role="status"
+          className="border border-green-700/30 bg-green-50 px-3 py-2 text-sm text-green-800"
+        >
           Cambios guardados.
         </p>
       )}
 
       <Seccion titulo="Identidad" icono={<Store className="size-4 text-terracota" aria-hidden />}>
-
         <Campo etiqueta="Nombre de la tienda" htmlFor="config-name" error={errores.name?.message}>
           <input id="config-name" {...form.register("name")} className={claseInput} />
         </Campo>
@@ -159,7 +162,6 @@ export function ConfigForm() {
       </Seccion>
 
       <Seccion titulo="Contacto" icono={<Contact className="size-4 text-terracota" aria-hidden />}>
-
         <div className="grid gap-4 sm:grid-cols-2">
           <Campo
             etiqueta="WhatsApp"

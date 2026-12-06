@@ -2,26 +2,24 @@
   "name": "zapateria",
   "version": "0.0.0",
   "private": true,
-  "packageManager": "pnpm@12.21.0",
-  "engines": {
-    "node": ">=22.6"
-  },
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
     "start": "turbo run start",
-    "format": "prettier --write .",
-    "lint": "echo \"¡Linter pasado!\"",
+    "lint": "oxlint .",
+    "format": "oxfmt --write --ignore-path .oxfmtignore .",
+    "check": "oxfmt --check --ignore-path .oxfmtignore .",
     "test": "echo \"Sin pruebas configuradas\"",
     "prepare": "husky"
   },
   "devDependencies": {
-    "@typescript-eslint/eslint-plugin": "^8.0.0",
-    "@typescript-eslint/parser": "^8.0.0",
-    "eslint": "^8.57.1",
-    "eslint-config-prettier": "^10.0.0",
     "husky": "^9.1.7",
-    "prettier": "^3.6.0",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
     "turbo": "^2.5.0"
-  }
+  },
+  "engines": {
+    "node": ">=22.6"
+  },
+  "packageManager": "pnpm@12.21.0"
 }

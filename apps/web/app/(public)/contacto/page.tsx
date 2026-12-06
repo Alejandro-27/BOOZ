@@ -31,7 +31,11 @@ export default async function ContactoPage() {
             rel="noopener noreferrer"
             className="flex items-start gap-3 rounded-2xl border border-carbon/10 p-5 transition-colors hover:border-cuero"
           >
-            <MessageCircle className="mt-0.5 size-5 shrink-0 text-oxblood" strokeWidth={1.5} aria-hidden />
+            <MessageCircle
+              className="mt-0.5 size-5 shrink-0 text-oxblood"
+              strokeWidth={1.5}
+              aria-hidden
+            />
             <div>
               <p className="text-sm text-pizarra">WhatsApp</p>
               <p className="mt-1 text-base font-medium text-carbon">{configuracion?.whatsapp}</p>
@@ -81,7 +85,9 @@ export default async function ContactoPage() {
       </div>
 
       <section className="mt-12 border-t border-carbon/10 pt-10">
-        <h2 className="titulo-seccion font-display tracking-tight text-carbon">Políticas de compra</h2>
+        <h2 className="titulo-seccion font-display tracking-tight text-carbon">
+          Políticas de compra
+        </h2>
         <p className="prosa mt-4 whitespace-pre-line text-base leading-relaxed text-pizarra">
           {configuracion?.policies ??
             "Envíos a todo el país en 3 a 5 días hábiles. Cambios sin costo dentro de los primeros 30 días. Garantía de 90 días por defectos de fabricación."}

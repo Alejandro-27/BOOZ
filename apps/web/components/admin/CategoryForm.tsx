@@ -68,12 +68,7 @@ export function CategoryForm({ categoria, onTerminado }: Props) {
     >
       {error && <Alerta>{error}</Alerta>}
 
-      <Campo
-        etiqueta="Nombre"
-        htmlFor="categoria-nombre"
-        error={errores.name?.message}
-        required
-      >
+      <Campo etiqueta="Nombre" htmlFor="categoria-nombre" error={errores.name?.message} required>
         <input
           id="categoria-nombre"
           {...form.register("name")}
@@ -98,9 +93,7 @@ export function CategoryForm({ categoria, onTerminado }: Props) {
           />
           <button
             type="button"
-            onClick={() =>
-              form.setValue("slug", generarSlug(nombre), { shouldValidate: true })
-            }
+            onClick={() => form.setValue("slug", generarSlug(nombre), { shouldValidate: true })}
             className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-stone-300 bg-white px-3 text-xs font-medium transition-all duration-200 hover:border-carbon hover:bg-stone-50 active:scale-[0.98]"
           >
             <Wand2 className="size-3.5" aria-hidden />
@@ -110,11 +103,7 @@ export function CategoryForm({ categoria, onTerminado }: Props) {
       </Campo>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Campo
-          etiqueta="Orden"
-          htmlFor="categoria-orden"
-          error={errores.display_order?.message}
-        >
+        <Campo etiqueta="Orden" htmlFor="categoria-orden" error={errores.display_order?.message}>
           <input
             id="categoria-orden"
             type="number"

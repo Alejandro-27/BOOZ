@@ -2,10 +2,7 @@ import type { FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
 import { ValidationError } from "../../shared/errors";
 import { formatearErroresZod, respuestaExitosa } from "../../shared/utils";
-import {
-  createCategorySchema,
-  updateCategorySchema,
-} from "./categories.schema";
+import { createCategorySchema, updateCategorySchema } from "./categories.schema";
 import type { CategoriesService } from "./categories.service";
 
 /** Traduce HTTP <-> service. No consulta la base ni aplica reglas de negocio. */
@@ -21,19 +18,13 @@ export class CategoriesController {
     return respuestaExitosa(reply, await this.servicio.crear(datos), 201);
   }
 
-  async actualizar(
-    request: FastifyRequest<{ Params: { id: string } }>,
-    reply: FastifyReply,
-  ) {
+  async actualizar(request: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply) {
     const { id } = this.validarId(request.params);
     const datos = this.validar(updateCategorySchema, request.body, "Datos inválidos");
     return respuestaExitosa(reply, await this.servicio.actualizar(id, datos));
   }
 
-  async eliminar(
-    request: FastifyRequest<{ Params: { id: string } }>,
-    reply: FastifyReply,
-  ) {
+  async eliminar(request: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply) {
     const { id } = this.validarId(request.params);
     await this.servicio.eliminar(id);
     return reply.code(204).send();

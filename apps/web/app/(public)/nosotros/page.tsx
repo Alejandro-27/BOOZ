@@ -23,13 +23,13 @@ export default async function NosotrosPage() {
       <div className="prosa mt-10 max-w-2xl space-y-5 text-base leading-relaxed text-pizarra">
         <p>
           {nombreTienda} nació con una idea sencilla: un hombre bien calzado camina distinto.
-          Elegimos cada modelo pensando en la comodidad, la durabilidad y la presencia que un
-          buen par de zapatos aporta.
+          Elegimos cada modelo pensando en la comodidad, la durabilidad y la presencia que un buen
+          par de zapatos aporta.
         </p>
         <p>
-          Desde {ciudad} trabajamos con pieles de calidad y proveedores de confianza. Cada par
-          pasa por una revisión antes de llegar a tus manos, porque los detalles son los que
-          separan un zapato bonito de uno que quieres usar todos los días.
+          Desde {ciudad} trabajamos con pieles de calidad y proveedores de confianza. Cada par pasa
+          por una revisión antes de llegar a tus manos, porque los detalles son los que separan un
+          zapato bonito de uno que quieres usar todos los días.
         </p>
         <p>
           {configuracion?.slogan ??

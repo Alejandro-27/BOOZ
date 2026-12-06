@@ -17,8 +17,7 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
-const DESCRIPCION =
-  "Catálogo digital de calzado masculino de vestir BOOZ en Arauca, Colombia.";
+const DESCRIPCION = "Catálogo digital de calzado masculino de vestir BOOZ en Arauca, Colombia.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),

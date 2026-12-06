@@ -60,8 +60,7 @@ export class ProductsService {
     }
 
     const precioFinal = input.price ?? existente.price;
-    const ofertaFinal =
-      input.sale_price === undefined ? existente.sale_price : input.sale_price;
+    const ofertaFinal = input.sale_price === undefined ? existente.sale_price : input.sale_price;
 
     this.validarPrecio(precioFinal, ofertaFinal);
 
@@ -70,9 +69,7 @@ export class ProductsService {
     // Después de guardar: lo que la base ya no referencia se borra del storage.
     if (input.images) {
       const vigentes = new Set(input.images.map((imagen) => imagen.url));
-      await this.borrarImagenes(
-        existente.images.filter((imagen) => !vigentes.has(imagen.url)),
-      );
+      await this.borrarImagenes(existente.images.filter((imagen) => !vigentes.has(imagen.url)));
     }
 
     return actualizado;

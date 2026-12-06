@@ -22,8 +22,7 @@ export function Footer({ configuracion }: Props) {
             <p className="font-display text-2xl">{nombreTienda}</p>
           </div>
           <p className="mt-2 max-w-sm text-sm text-hueso/70">
-            {configuracion?.slogan ??
-              "Calzado masculino de vestir, hecho con carácter."}
+            {configuracion?.slogan ?? "Calzado masculino de vestir, hecho con carácter."}
           </p>
         </div>
 
@@ -81,16 +80,15 @@ export function Footer({ configuracion }: Props) {
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 transition-colors hover:text-laton"
                 >
-                  <AtSign className="size-4" strokeWidth={1.5} aria-hidden /> {configuracion.instagram}
+                  <AtSign className="size-4" strokeWidth={1.5} aria-hidden />{" "}
+                  {configuracion.instagram}
                 </a>
               </li>
             )}
             {(configuracion?.address || configuracion?.city) && (
               <li className="flex items-start gap-2">
                 <MapPin className="mt-0.5 size-4 shrink-0" strokeWidth={1.5} aria-hidden />
-                <span>
-                  {formatearUbicacion(configuracion?.address, configuracion?.city)}
-                </span>
+                <span>{formatearUbicacion(configuracion?.address, configuracion?.city)}</span>
               </li>
             )}
           </ul>
