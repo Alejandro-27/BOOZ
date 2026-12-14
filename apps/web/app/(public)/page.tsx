@@ -39,24 +39,24 @@ export default async function InicioPage() {
       <section className="mx-auto max-w-6xl px-6 pb-16 pt-12 sm:pb-24 sm:pt-20">
         <div className="grid items-end gap-10 sm:grid-cols-12 sm:gap-12">
           <div className="sm:col-span-7">
-            <p className="font-display text-sm text-oxblood">BOOZ</p>
-            <h1 className="titulo-display mt-4 font-display leading-[1.02] tracking-tight text-carbon">
+            <p className="font-display text-sm text-[var(--terracota)]">BOOZ</p>
+            <h1 className="titulo-display mt-4 font-display leading-[1.02] tracking-tight text-[var(--text)]">
               Calzado masculino de vestir, hecho con carácter
             </h1>
-            <span aria-hidden className="mt-6 block h-px w-6 bg-laton" />
-            <p className="prosa mt-6 max-w-lg text-lg leading-relaxed text-pizarra">
+            <span aria-hidden className="mt-6 block h-px w-6 bg-[var(--laton)]" />
+            <p className="prosa mt-6 max-w-lg text-lg leading-relaxed text-[var(--text-muted)]">
               Diseñado en Arauca, Colombia. Pocos modelos, elegidos uno por uno.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               <Link
                 href="/catalogo"
-                className="rounded-full bg-oxblood px-7 py-3.5 text-center text-sm font-medium text-hueso transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02] hover:bg-oxblood-oscuro active:scale-[0.98]"
+                className="rounded-full bg-[var(--terracota)] px-7 py-3.5 text-center text-sm font-medium text-[var(--bg)] transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02] hover:bg-[var(--terracota)]/90 active:scale-[0.98]"
               >
                 Ver catálogo
               </Link>
               <Link
                 href="/nosotros"
-                className="text-sm text-carbon underline decoration-laton decoration-1 underline-offset-4 transition-colors hover:text-oxblood"
+                className="text-sm text-[var(--text)] underline decoration-[var(--laton)] decoration-1 underline-offset-4 transition-colors hover:text-[var(--terracota)]"
               >
                 Nuestra historia
               </Link>
@@ -65,7 +65,7 @@ export default async function InicioPage() {
 
           {portada && destacado && (
             <div className="sm:col-span-5">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-carbon/5">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[var(--text)]/5">
                 <Image
                   src={portada.url}
                   alt={portada.alt || destacado.name}
@@ -76,20 +76,20 @@ export default async function InicioPage() {
                   className="object-cover"
                 />
               </div>
-              <p className="mt-3 font-display text-xs text-pizarra">{destacado.name}</p>
+              <p className="mt-3 font-display text-xs text-[var(--text-muted)]">{destacado.name}</p>
             </div>
           )}
         </div>
       </section>
 
       {/* Beneficios: una línea, sin tarjetas */}
-      <section className="border-y border-carbon/10">
+      <section className="border-y-[var(--text)]/10">
         <div className="reveal-on-scroll mx-auto grid max-w-6xl gap-8 px-6 py-12 sm:grid-cols-3 sm:gap-12">
           {BENEFICIOS.map(({ titulo, descripcion }, i) => (
             <div key={titulo}>
-              <p className="font-display text-xs text-pizarra">0{i + 1}</p>
-              <p className="mt-2 font-display text-xl text-carbon">{titulo}</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-pizarra">{descripcion}</p>
+              <p className="font-display text-xs text-[var(--text-muted)]">0{i + 1}</p>
+              <p className="mt-2 font-display text-xl text-[var(--text)]">{titulo}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">{descripcion}</p>
             </div>
           ))}
         </div>
@@ -100,14 +100,14 @@ export default async function InicioPage() {
         <section className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
           <div className="mb-12 flex flex-wrap items-end justify-between gap-4 sm:mb-16">
             <div>
-              <h2 className="titulo-seccion font-display tracking-tight text-carbon">
+              <h2 className="titulo-seccion font-display tracking-tight text-[var(--text)]">
                 Modelos destacados
               </h2>
-              <span aria-hidden className="mt-4 block h-px w-6 bg-laton" />
+              <span aria-hidden className="mt-4 block h-px w-6 bg-[var(--laton)]" />
             </div>
             <Link
               href="/catalogo"
-              className="text-sm text-oxblood underline decoration-1 underline-offset-4 hover:no-underline"
+              className="text-sm text-[var(--terracota)] underline decoration-1 underline-offset-4 hover:no-underline"
             >
               Ver todo el catálogo
             </Link>
@@ -122,19 +122,19 @@ export default async function InicioPage() {
       )}
 
       {/* CTA final */}
-      <section className="bg-carbon py-20 text-hueso sm:py-24">
+      <section className="bg-[var(--text)] py-20 text-[var(--bg)] sm:py-24">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-6 sm:flex-row sm:items-center">
           <div>
             <h2 className="titulo-seccion font-display tracking-tight">
               ¿Buscas un modelo en especial?
             </h2>
-            <p className="mt-2 text-sm text-hueso/70">
+            <p className="mt-2 text-sm text-[var(--bg)]/70">
               Escríbenos por WhatsApp y te ayudamos a encontrar tu talla.
             </p>
           </div>
           <Link
             href="/contacto"
-            className="shrink-0 rounded-full bg-hueso px-7 py-3.5 text-center text-sm font-medium text-carbon transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02] hover:bg-laton active:scale-[0.98]"
+            className="shrink-0 rounded-full bg-[var(--bg)] px-7 py-3.5 text-center text-sm font-medium text-[var(--text)] transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02] hover:bg-[var(--laton)] active:scale-[0.98]"
           >
             Contáctanos
           </Link>

@@ -28,40 +28,40 @@ export function DetalleProducto({ producto, whatsapp }: Props) {
 
       <div className="lg:sticky lg:top-24 lg:self-start">
         {producto.category && (
-          <p className="font-display text-sm text-oxblood">{producto.category.name}</p>
+          <p className="font-display text-sm text-[var(--terracota)]">{producto.category.name}</p>
         )}
-        <h1 className="titulo-display mt-3 font-display leading-[1.05] tracking-tight text-carbon">
+        <h1 className="titulo-display mt-3 font-display leading-[1.05] tracking-tight text-[var(--text)]">
           {producto.name}
         </h1>
-        <span aria-hidden className="mt-5 block h-px w-6 bg-laton" />
+        <span aria-hidden className="mt-5 block h-px w-6 bg-[var(--laton)]" />
 
         <div className="mt-4 flex flex-wrap items-baseline gap-3">
           {producto.sale_price !== null ? (
             <>
-              <span className="text-2xl font-medium text-carbon">
+              <span className="text-2xl font-medium text-[var(--text)]">
                 {formatearPrecio(producto.sale_price)}
               </span>
-              <span className="text-base text-pizarra line-through">
+              <span className="text-base text-[var(--text-muted)] line-through">
                 {formatearPrecio(producto.price)}
               </span>
               {descuento !== null && (
-                <span className="rounded-full bg-oxblood px-2 py-1 text-[0.625rem] font-semibold text-hueso">
+                <span className="rounded-full bg-[var(--terracota)] px-2 py-1 text-[0.625rem] font-semibold text-[var(--bg)]">
                   -{descuento}%
                 </span>
               )}
             </>
           ) : (
-            <span className="text-2xl font-medium text-carbon">
+            <span className="text-2xl font-medium text-[var(--text)]">
               {formatearPrecio(producto.price)}
             </span>
           )}
         </div>
 
-        <p className="mt-6 text-base leading-relaxed text-pizarra">{producto.short_description}</p>
+        <p className="mt-6 text-base leading-relaxed text-[var(--text-muted)]">{producto.short_description}</p>
 
         {producto.sizes.length > 0 && (
           <div className="mt-8">
-            <p className="text-sm font-medium text-carbon">Talla</p>
+            <p className="text-sm font-medium text-[var(--text)]">Talla</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {producto.sizes.map((tallaDisponible) => (
                 <button
@@ -72,8 +72,8 @@ export function DetalleProducto({ producto, whatsapp }: Props) {
                   className={cn(
                     "min-w-11 rounded-full border px-3 py-2 text-sm transition-all duration-200 active:scale-[0.98]",
                     talla === tallaDisponible
-                      ? "border-carbon bg-carbon text-hueso"
-                      : "border-carbon/20 hover:border-carbon",
+                      ? "border-[var(--text)] bg-[var(--text)] text-[var(--bg)]"
+                      : "border-[var(--text)]/20 hover:border-[var(--text)]",
                   )}
                 >
                   {tallaDisponible}
@@ -85,7 +85,7 @@ export function DetalleProducto({ producto, whatsapp }: Props) {
 
         {producto.colors.length > 0 && (
           <div className="mt-6">
-            <p className="text-sm font-medium text-carbon">Color</p>
+            <p className="text-sm font-medium text-[var(--text)]">Color</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {producto.colors.map((colorDisponible) => (
                 <button
@@ -98,12 +98,12 @@ export function DetalleProducto({ producto, whatsapp }: Props) {
                   className={cn(
                     "flex items-center gap-2 rounded-full border px-3 py-2 text-sm transition-all duration-200 active:scale-[0.98]",
                     color === colorDisponible.name
-                      ? "border-carbon bg-carbon/5"
-                      : "border-carbon/20 hover:border-carbon",
+                      ? "border-[var(--text)] bg-[var(--text)]/5"
+                      : "border-[var(--text)]/20 hover:border-[var(--text)]",
                   )}
                 >
                   <span
-                    className="size-4 rounded-full border border-carbon/20"
+                    className="size-4 rounded-full border-[var(--text)]/20"
                     style={{ backgroundColor: colorDisponible.hex }}
                     aria-hidden
                   />
@@ -125,13 +125,13 @@ export function DetalleProducto({ producto, whatsapp }: Props) {
             urlBase={URL_SITIO}
             deshabilitado={agotado}
           />
-          <p className="mt-3 text-xs text-pizarra">
+          <p className="mt-3 text-xs text-[var(--text-muted)]">
             Te responderemos por WhatsApp para confirmar disponibilidad y envío.
           </p>
         </div>
 
         {producto.material && (
-          <p className="mt-6 text-sm text-pizarra">
+          <p className="mt-6 text-sm text-[var(--text-muted)]">
             <span className="font-semibold">Material:</span> {producto.material}
           </p>
         )}
@@ -141,7 +141,7 @@ export function DetalleProducto({ producto, whatsapp }: Props) {
             {producto.tags.map((etiqueta) => (
               <span
                 key={etiqueta}
-                className="border border-carbon/15 px-2 py-1 text-xs text-pizarra"
+                className="border-[var(--text)]/15 px-2 py-1 text-xs text-[var(--text-muted)]"
               >
                 {etiqueta}
               </span>
@@ -150,9 +150,9 @@ export function DetalleProducto({ producto, whatsapp }: Props) {
         )}
 
         {producto.long_description && (
-          <div className="mt-8 border-t border-carbon/10 pt-6">
-            <h2 className="font-display text-xl tracking-tight text-carbon">Detalles</h2>
-            <p className="mt-2 text-base leading-relaxed text-pizarra">
+          <div className="mt-8 border-t-[var(--text)]/10 pt-6">
+            <h2 className="font-display text-xl tracking-tight text-[var(--text)]">Detalles</h2>
+            <p className="mt-2 text-base leading-relaxed text-[var(--text-muted)]">
               {producto.long_description}
             </p>
           </div>

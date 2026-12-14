@@ -47,12 +47,12 @@ export default function DashboardPage() {
   return (
     <div className="space-y-8">
       <header className="entrada-admin">
-        <p className="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-terracota">
-          <span className="h-px w-6 bg-laton-fuerte" aria-hidden />
+        <p className="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-[var(--terracota)]">
+          <span className="h-px w-6 bg-[var(--laton)]" aria-hidden />
           Panel
         </p>
         <h1 className="mt-2 font-display text-3xl">Resumen de la tienda</h1>
-        <p className="mt-1 text-sm text-stone-500">Estado actual del catálogo.</p>
+        <p className="mt-1 text-sm text-[var(--text-muted)]">Estado actual del catálogo.</p>
       </header>
 
       {error && (
@@ -66,42 +66,42 @@ export default function DashboardPage() {
           tarjetas.map(({ etiqueta, valor, detalle, icono: Icono }, indice) => (
             <article
               key={etiqueta}
-              className="entrada-admin rounded-sm border border-stone-200 bg-tarjeta p-5 shadow-sm transition-shadow duration-300 ease-out hover:shadow-md"
+              className="entrada-admin rounded-sm border-[var(--border)] bg-[var(--bg-card)] p-5 shadow-sm transition-shadow duration-300 ease-out hover:shadow-md"
               style={{ animationDelay: `${indice * 75}ms` }}
             >
               <div className="flex items-start justify-between gap-3">
-                <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-stone-500">
+                <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-[var(--text-muted)]">
                   {etiqueta}
                 </p>
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-terracota/10 text-terracota">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--terracota)]/10 text-[var(--terracota)]">
                   <Icono className="size-5" aria-hidden />
                 </span>
               </div>
               <p className="mt-4 font-display text-4xl tabular-nums">{valor}</p>
-              <p className="mt-1 text-xs text-stone-500">{detalle}</p>
+              <p className="mt-1 text-xs text-[var(--text-muted)]">{detalle}</p>
             </article>
           ))
         )}
       </section>
 
       <section
-        className="entrada-admin rounded-sm border border-stone-200 bg-tarjeta p-5 shadow-sm"
+        className="entrada-admin rounded-sm border-[var(--border)] bg-[var(--bg-card)] p-5 shadow-sm"
         style={{ animationDelay: "150ms" }}
       >
-        <h2 className="mb-4 border-b border-laton-fuerte pb-2 font-display text-xl">
+        <h2 className="mb-4 border-b-[var(--laton)] pb-2 font-display text-xl">
           Acciones rápidas
         </h2>
         <div className="flex flex-col gap-3 sm:flex-row">
           <Link
             href="/admin/productos/nuevo"
-            className="inline-flex items-center justify-center gap-2 rounded-sm bg-carbon px-5 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-hueso transition-all duration-300 ease-out hover:scale-[1.01] hover:bg-carbon-suave active:scale-[0.98]"
+            className="inline-flex items-center justify-center gap-2 rounded-sm bg-[var(--text)] px-5 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--bg)] transition-all duration-300 ease-out hover:scale-[1.01] hover:bg-[var(--text)] active:scale-[0.98]"
           >
             <Plus className="size-4" aria-hidden />
             Nuevo producto
           </Link>
           <Link
             href="/admin/productos"
-            className="inline-flex items-center justify-center gap-2 rounded-sm border border-stone-300 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300 ease-out hover:scale-[1.01] hover:border-carbon hover:shadow-sm active:scale-[0.98]"
+            className="inline-flex items-center justify-center gap-2 rounded-sm border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-3 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300 ease-out hover:border-[var(--text)] hover:shadow-sm active:scale-[0.98]"
           >
             <Package className="size-4" aria-hidden />
             Gestionar productos
@@ -109,7 +109,7 @@ export default function DashboardPage() {
           </Link>
           <Link
             href="/admin/categorias"
-            className="inline-flex items-center justify-center gap-2 rounded-sm border border-stone-300 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300 ease-out hover:scale-[1.01] hover:border-carbon hover:shadow-sm active:scale-[0.98]"
+            className="inline-flex items-center justify-center gap-2 rounded-sm border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-3 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300 ease-out hover:border-[var(--text)] hover:shadow-sm active:scale-[0.98]"
           >
             <Tags className="size-4" aria-hidden />
             Categorías

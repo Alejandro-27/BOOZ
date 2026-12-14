@@ -26,7 +26,7 @@ export default function EditarProductoPage() {
       <header>
         <Link
           href="/admin/productos"
-          className="text-xs uppercase tracking-[0.2em] text-carbon/50 transition-colors hover:text-cuero"
+          className="text-xs uppercase tracking-[0.2em] text-[var(--text)]/50 transition-colors hover:text-[var(--terracota)]"
         >
           ← Productos
         </Link>
@@ -36,16 +36,16 @@ export default function EditarProductoPage() {
       {error ? (
         <Alerta>No pudimos cargar el producto. Revisa que la API esté disponible.</Alerta>
       ) : isLoading ? (
-        <p className="text-sm text-carbon/60">Cargando producto…</p>
+        <p className="text-sm text-[var(--text)]/60">Cargando producto…</p>
       ) : !producto ? (
-        <div className="border border-carbon/10 bg-white px-6 py-12 text-center">
+        <div className="border-[var(--text)]/10 bg-[var(--bg-elevated)] px-6 py-12 text-center">
           <p className="font-display text-xl">Producto no encontrado</p>
-          <p className="mt-2 text-sm text-carbon/60">
+          <p className="mt-2 text-sm text-[var(--text)]/60">
             Puede que se haya eliminado o que la dirección no exista.
           </p>
           <Link
             href="/admin/productos"
-            className="mt-6 inline-block border border-carbon/20 px-5 py-2.5 text-xs uppercase tracking-[0.15em] transition-colors hover:border-carbon"
+            className="mt-6 inline-block border-[var(--border)]/20 px-5 py-2.5 text-xs uppercase tracking-[0.15em] transition-colors hover:border-[var(--text)]"
           >
             Volver a productos
           </Link>

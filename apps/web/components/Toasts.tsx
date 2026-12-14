@@ -41,10 +41,10 @@ export function ProveedorAvisos({ children }: { children: ReactNode }) {
           <div
             key={aviso.id}
             className={cn(
-              "flex items-start gap-2.5 border-l-2 bg-tarjeta px-4 py-3 text-sm shadow-md",
-              aviso.tipo === "exito" && "border-l-cuero text-carbon",
-              aviso.tipo === "error" && "border-l-oxblood text-oxblood",
-              aviso.tipo === "aviso" && "border-l-pizarra text-carbon",
+              "flex items-start gap-2.5 border-l-2 bg-[var(--bg-card)] px-4 py-3 text-sm shadow-md",
+              aviso.tipo === "exito" && "border-l-[var(--terracota)] text-[var(--text)]",
+              aviso.tipo === "error" && "border-l-[var(--terracota)] text-[var(--terracota)]",
+              aviso.tipo === "aviso" && "border-l-[var(--text-muted)] text-[var(--text)]",
             )}
           >
             {aviso.tipo === "exito" && (

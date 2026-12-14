@@ -29,8 +29,8 @@ function Pildora({ activa, onClick, children }: PropsPildora) {
       className={cn(
         clasePildora,
         activa
-          ? "border-terracota bg-terracota text-hueso shadow-sm"
-          : "border-stone-300 text-carbon hover:border-carbon hover:bg-stone-100",
+          ? "border-[var(--terracota)] bg-[var(--terracota)] text-[var(--bg)] shadow-sm"
+          : "border-[var(--border)] text-[var(--text)] hover:border-[var(--text)] hover:bg-[var(--border)]/10",
       )}
     >
       {children}
@@ -50,7 +50,7 @@ function Fila({ etiqueta, id, scrollable = true, children }: PropsFila) {
     <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
       <p
         id={id}
-        className="shrink-0 text-[11px] font-medium uppercase tracking-[0.2em] text-stone-500 sm:w-24"
+        className="shrink-0 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--text-muted)] sm:w-24"
       >
         {etiqueta}
       </p>
@@ -104,10 +104,10 @@ export function FilterBar({ categorias }: Props) {
   };
 
   const clasePrecio =
-    "w-24 rounded-full border border-stone-300 bg-white px-4 py-2 text-sm outline-none transition-all duration-200 focus:border-terracota focus:ring-2 focus:ring-terracota/15";
+    "w-24 rounded-full border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-2 text-sm outline-none transition-all duration-200 focus:border-[var(--terracota)] focus:ring-2 focus:ring-[var(--terracota)]/15";
 
   return (
-    <div className="space-y-2 rounded-sm border border-stone-200 bg-tarjeta p-4 shadow-sm sm:space-y-3 sm:p-5">
+    <div className="space-y-2 rounded-sm border-[var(--border)] bg-[var(--bg-card)] p-4 shadow-sm sm:space-y-3 sm:p-5">
       <Fila etiqueta="Categoría" id="filtro-categoria-label">
         <Pildora activa={!filtros.categoria} onClick={() => void setFiltros({ categoria: null })}>
           Todas
@@ -150,7 +150,7 @@ export function FilterBar({ categorias }: Props) {
           >
             <span className="flex items-center gap-2">
               <span
-                className="size-3 rounded-full border border-carbon/20"
+                className="size-3 rounded-full border-[var(--text)]/20"
                 style={{ backgroundColor: color.hex }}
                 aria-hidden
               />
@@ -172,7 +172,7 @@ export function FilterBar({ categorias }: Props) {
             onChange={(evento) => setPrecioMin(evento.target.value)}
             className={clasePrecio}
           />
-          <span aria-hidden className="text-stone-400">
+          <span aria-hidden className="text-[var(--text-muted)]/70">
             –
           </span>
           <input
@@ -187,7 +187,7 @@ export function FilterBar({ categorias }: Props) {
           />
           <button
             type="submit"
-            className="shrink-0 rounded-full bg-carbon px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-hueso transition-all duration-200 hover:bg-carbon-suave active:scale-[0.97]"
+            className="shrink-0 rounded-full bg-[var(--text)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--bg)] transition-all duration-200 hover:bg-[var(--text)] active:scale-[0.97]"
           >
             Aplicar
           </button>
@@ -197,7 +197,7 @@ export function FilterBar({ categorias }: Props) {
           <button
             type="button"
             onClick={limpiar}
-            className="inline-flex items-center gap-1 rounded-full border border-stone-300 px-4 py-2 text-sm text-terracota transition-colors hover:border-terracota hover:bg-terracota/5"
+            className="inline-flex items-center gap-1 rounded-full border-[var(--border)] px-4 py-2 text-sm text-[var(--terracota)] transition-colors hover:border-[var(--terracota)] hover:bg-[var(--terracota)]/5"
           >
             <X className="size-3.5" aria-hidden />
             Limpiar

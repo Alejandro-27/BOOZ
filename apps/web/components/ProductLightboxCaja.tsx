@@ -34,7 +34,7 @@ export default function ProductLightboxCaja({ imagenes, nombre, indice, alCerrar
         "Zoom in": "Acercar",
         "Zoom out": "Alejar",
       }}
-      styles={{ container: { backgroundColor: "#1c1917" } }}
+      styles={{ container: { backgroundColor: "var(--bg)" } }}
     />
   );
 }

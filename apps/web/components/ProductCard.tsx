@@ -13,7 +13,7 @@ interface Props {
 }
 
 const claseBadge =
-  "rounded-full border border-white/50 bg-white/70 px-2.5 py-1 text-xs font-semibold backdrop-blur-md";
+  "rounded-full border-[var(--bg-elevated)]/50 bg-[var(--bg-elevated)]/70 px-2.5 py-1 text-xs font-semibold backdrop-blur-md";
 
 /** Tarjeta del catálogo: swipe nativo entre fotos y zoom inline, sin lightbox. */
 export function ProductCard({ producto, prioritaria = false }: Props) {
@@ -43,11 +43,11 @@ export function ProductCard({ producto, prioritaria = false }: Props) {
   };
 
   return (
-    <article className="product-card reveal-on-scroll group overflow-hidden rounded-2xl border border-stone-200 bg-tarjeta shadow-sm transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-lg active:scale-[0.98]">
+    <article className="product-card reveal-on-scroll group overflow-hidden rounded-2xl border-[var(--border)] bg-[var(--bg-card)] shadow-sm transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-lg active:scale-[0.98]">
       <Link href={`/producto/${producto.slug}`} className="flex h-full flex-col">
         <div
           className={cn(
-            "group/media relative aspect-[4/5] shrink-0 overflow-hidden bg-carbon/5",
+            "group/media relative aspect-[4/5] shrink-0 overflow-hidden bg-[var(--text)]/5",
             // En modo zoom el touch queda para la lupa, no para scrollear la página.
             zoomActivo && "touch-none",
           )}
@@ -90,7 +90,7 @@ export function ProductCard({ producto, prioritaria = false }: Props) {
               ))}
             </div>
           ) : (
-            <div className="flex h-full items-center justify-center text-sm text-carbon/40">
+            <div className="flex h-full items-center justify-center text-sm text-[var(--text)]/40">
               Sin imagen
             </div>
           )}
@@ -118,11 +118,11 @@ export function ProductCard({ producto, prioritaria = false }: Props) {
 
           <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-col items-start gap-2">
             {producto.status === "featured" && (
-              <span className={cn(claseBadge, "text-carbon")}>Destacado</span>
+              <span className={cn(claseBadge, "text-[var(--text)]")}>Destacado</span>
             )}
-            {agotado && <span className={cn(claseBadge, "text-pizarra")}>Agotado</span>}
+            {agotado && <span className={cn(claseBadge, "text-[var(--text-muted)]")}>Agotado</span>}
             {descuento !== null && !agotado && (
-              <span className={cn(claseBadge, "text-terracota")}>-{descuento}%</span>
+              <span className={cn(claseBadge, "text-[var(--terracota)]")}>-{descuento}%</span>
             )}
           </div>
 
@@ -137,7 +137,7 @@ export function ProductCard({ producto, prioritaria = false }: Props) {
               }}
               aria-label={zoomActivo ? "Alejar imagen" : "Acercar imagen"}
               aria-pressed={zoomActivo}
-              className="absolute bottom-3 right-3 z-10 grid size-9 place-items-center rounded-full bg-carbon/70 text-hueso backdrop-blur-md transition-colors hover:bg-carbon lg:hidden"
+              className="absolute bottom-3 right-3 z-10 grid size-9 place-items-center rounded-full bg-[var(--text)]/70 text-[var(--bg)] backdrop-blur-md transition-colors hover:bg-[var(--text)] lg:hidden"
             >
               {zoomActivo ? (
                 <ZoomOut className="size-4" aria-hidden />
@@ -150,21 +150,21 @@ export function ProductCard({ producto, prioritaria = false }: Props) {
 
         <div className="flex flex-1 flex-col gap-1 p-4">
           {producto.category && (
-            <p className="text-[0.6875rem] font-medium text-oxblood">{producto.category.name}</p>
+            <p className="text-[0.6875rem] font-medium text-[var(--terracota)]">{producto.category.name}</p>
           )}
           <h3 className="line-clamp-2 font-display text-lg leading-snug">{producto.name}</h3>
           <div className="mt-auto flex items-baseline gap-2">
             {producto.sale_price !== null ? (
               <>
-                <span className="text-base font-semibold tabular-nums text-terracota">
+                <span className="text-base font-semibold tabular-nums text-[var(--terracota)]">
                   {formatearPrecio(producto.sale_price)}
                 </span>
-                <span className="text-sm tabular-nums text-pizarra line-through">
+                <span className="text-sm tabular-nums text-[var(--text-muted)] line-through">
                   {formatearPrecio(producto.price)}
                 </span>
               </>
             ) : (
-              <span className="text-base font-semibold tabular-nums text-terracota">
+              <span className="text-base font-semibold tabular-nums text-[var(--terracota)]">
                 {formatearPrecio(producto.price)}
               </span>
             )}

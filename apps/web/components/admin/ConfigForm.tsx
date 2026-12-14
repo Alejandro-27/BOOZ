@@ -82,7 +82,7 @@ export function ConfigForm() {
   const errores = form.formState.errors;
 
   if (isLoading) {
-    return <p className="text-sm text-stone-500">Cargando configuración…</p>;
+    return <p className="text-sm text-[var(--text-muted)]">Cargando configuración…</p>;
   }
 
   return (
@@ -127,7 +127,7 @@ export function ConfigForm() {
               id="config-color-primary"
               type="color"
               {...form.register("brand_colors.primary")}
-              className="h-11 w-full rounded-sm border border-stone-300 bg-white p-1"
+              className="h-11 w-full rounded-sm border-[var(--border)] bg-[var(--bg-elevated)] p-1"
             />
           </Campo>
 
@@ -140,7 +140,7 @@ export function ConfigForm() {
               id="config-color-secondary"
               type="color"
               {...form.register("brand_colors.secondary")}
-              className="h-11 w-full rounded-sm border border-stone-300 bg-white p-1"
+              className="h-11 w-full rounded-sm border-[var(--border)] bg-[var(--bg-elevated)] p-1"
             />
           </Campo>
 
@@ -224,11 +224,11 @@ export function ConfigForm() {
         </Campo>
       </Seccion>
 
-      <div className="flex justify-end border-t border-stone-200 pt-5">
+      <div className="flex justify-end border-t-[var(--border)] pt-5">
         <button
           type="submit"
           disabled={guardar.isPending}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-carbon px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-hueso transition-all duration-300 ease-out hover:scale-[1.01] hover:bg-carbon-suave active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[var(--text)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--bg)] transition-all duration-300 ease-out hover:scale-[1.01] hover:bg-[var(--text)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           {guardar.isPending && <Loader2 className="size-4 animate-spin" aria-hidden />}
           {guardar.isPending ? "Guardando…" : "Guardar configuración"}

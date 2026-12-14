@@ -28,7 +28,7 @@ export function Navbar({ nombreTienda, whatsapp }: Props) {
   const enlaceWhatsApp = numeroWhatsApp ? `https://wa.me/${numeroWhatsApp}` : null;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-carbon/10 bg-hueso/90 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b-[var(--text)]/10 bg-[var(--bg)]/90 backdrop-blur">
       <nav
         className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4"
         aria-label="Navegación principal"
@@ -53,8 +53,10 @@ export function Navbar({ nombreTienda, whatsapp }: Props) {
                 href={enlace.href}
                 prefetch={false}
                 className={cn(
-                  "text-sm font-medium transition-colors hover:text-oxblood",
-                  ruta === enlace.href ? "text-oxblood" : "text-pizarra",
+                  "text-sm font-medium transition-colors hover:text-[var(--terracota)]",
+                  ruta === enlace.href
+                    ? "text-[var(--terracota)]"
+                    : "text-[var(--text-muted)]",
                 )}
               >
                 {enlace.etiqueta}
@@ -70,7 +72,7 @@ export function Navbar({ nombreTienda, whatsapp }: Props) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Escríbenos por WhatsApp"
-              className="rounded-full p-2 text-carbon transition-colors hover:bg-carbon/5 hover:text-oxblood"
+              className="rounded-full p-2 text-[var(--text)] transition-colors hover:bg-[var(--text)]/5 hover:text-[var(--terracota)]"
             >
               <MessageCircle className="size-5" strokeWidth={1.5} aria-hidden />
             </a>
@@ -96,7 +98,7 @@ export function Navbar({ nombreTienda, whatsapp }: Props) {
       </nav>
 
       {abierto && (
-        <div id="menu-movil" className="border-t border-carbon/10 md:hidden">
+        <div id="menu-movil" className="border-t-[var(--text)]/10 md:hidden">
           <ul className="mx-auto flex max-w-6xl flex-col px-4 py-2">
             {ENLACES.map((enlace) => (
               <li key={enlace.href}>
@@ -106,7 +108,9 @@ export function Navbar({ nombreTienda, whatsapp }: Props) {
                   onClick={() => setAbierto(false)}
                   className={cn(
                     "block py-3 text-sm font-medium",
-                    ruta === enlace.href ? "text-oxblood" : "text-pizarra",
+                    ruta === enlace.href
+                      ? "text-[var(--terracota)]"
+                      : "text-[var(--text-muted)]",
                   )}
                 >
                   {enlace.etiqueta}

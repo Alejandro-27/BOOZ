@@ -67,9 +67,9 @@ export function ImageUploader({ imagenes, nombreProducto, onCambio }: Props) {
           {imagenes.map((imagen, indice) => (
             <li
               key={`${imagen.url}-${indice}`}
-              className="space-y-2 rounded-sm border border-stone-200 bg-white p-2 shadow-sm"
+              className="space-y-2 rounded-sm border-[var(--border)] bg-[var(--bg-elevated)] p-2 shadow-sm"
             >
-              <div className="relative aspect-square overflow-hidden rounded-sm bg-stone-100">
+              <div className="relative aspect-square overflow-hidden rounded-sm bg-[var(--border)]/20">
                 <Image
                   src={imagen.url}
                   alt={imagen.alt}
@@ -87,12 +87,12 @@ export function ImageUploader({ imagenes, nombreProducto, onCambio }: Props) {
                 value={imagen.alt}
                 onChange={(evento) => cambiarAlt(indice, evento.target.value)}
                 placeholder="Texto alternativo"
-                className="w-full rounded-sm border border-stone-300 px-2 py-1.5 text-xs outline-none transition-all duration-200 focus:border-terracota focus:ring-2 focus:ring-terracota/15"
+                className={claseInputAlt}
               />
               <button
                 type="button"
                 onClick={() => quitar(indice)}
-                className="inline-flex w-full items-center justify-center gap-1 rounded-sm border border-stone-200 px-2 py-1.5 text-xs text-terracota transition-colors hover:border-terracota/40 hover:bg-terracota/5"
+                className="inline-flex w-full items-center justify-center gap-1 rounded-sm border-[var(--border)] px-2 py-1.5 text-xs text-[var(--terracota)] transition-colors hover:border-[var(--terracota)]/40 hover:bg-[var(--terracota)]/5"
               >
                 <Trash2 className="size-3.5" aria-hidden />
                 Quitar
@@ -113,7 +113,7 @@ export function ImageUploader({ imagenes, nombreProducto, onCambio }: Props) {
         type="button"
         onClick={() => inputRef.current?.click()}
         disabled={subiendo}
-        className="group flex w-full flex-col items-center justify-center gap-2 rounded-sm border-2 border-dashed border-stone-300 bg-white px-4 py-8 text-sm text-stone-500 transition-all duration-300 ease-out hover:border-terracota hover:bg-terracota/5 hover:text-terracota disabled:cursor-wait disabled:opacity-60"
+        className="group flex w-full flex-col items-center justify-center gap-2 rounded-sm border-2 border-dashed border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-8 text-sm text-[var(--text-muted)] transition-all duration-300 ease-out hover:border-[var(--terracota)] hover:bg-[var(--terracota)]/5 hover:text-[var(--terracota)] disabled:cursor-wait disabled:opacity-60"
       >
         {subiendo ? (
           <>
@@ -122,14 +122,17 @@ export function ImageUploader({ imagenes, nombreProducto, onCambio }: Props) {
           </>
         ) : (
           <>
-            <span className="grid size-10 place-items-center rounded-full bg-terracota/10 text-terracota transition-transform duration-300 group-hover:scale-105">
+            <span className="grid size-10 place-items-center rounded-full bg-[var(--terracota)]/10 text-[var(--terracota)] transition-transform duration-300 group-hover:scale-105">
               <ImagePlus className="size-5" aria-hidden />
             </span>
             Agregar imagen
           </>
         )}
       </button>
-      <p className="text-xs text-stone-500">JPG, PNG o WebP. Máximo 5 MB por imagen.</p>
+      <p className="text-xs text-[var(--text-muted)]">JPG, PNG o WebP. Máximo 5 MB por imagen.</p>
     </div>
   );
 }
+
+const claseInputAlt =
+  "w-full rounded-sm border-[var(--border)] px-2 py-1.5 text-xs outline-none transition-all duration-200 placeholder:text-[var(--text-muted)]/70 focus:border-[var(--terracota)] focus:ring-2 focus:ring-[var(--terracota)]/15";

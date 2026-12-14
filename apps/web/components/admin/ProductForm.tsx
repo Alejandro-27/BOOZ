@@ -246,7 +246,7 @@ export function ProductForm({ producto }: Props) {
         if (colores.some((color) => color.name === nombreColor)) {
           form.setValue(
             "colors",
-            colores.filter((color) => color.name === nombreColor),
+            colores.filter((color) => color.name !== nombreColor),
             { shouldValidate: true },
           );
         }
@@ -305,7 +305,7 @@ export function ProductForm({ producto }: Props) {
             <button
               type="button"
               onClick={() => form.setValue("slug", generarSlug(nombre), { shouldValidate: true })}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-stone-300 bg-white px-3 text-xs font-medium transition-all duration-200 hover:border-carbon hover:bg-stone-50 active:scale-[0.98]"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border-[var(--border)] bg-[var(--bg-elevated)] px-3 text-xs font-medium transition-all duration-200 hover:border-[var(--text)] hover:bg-[var(--border)]/10 active:scale-[0.98]"
             >
               <Wand2 className="size-3.5" aria-hidden />
               Generar
@@ -350,7 +350,7 @@ export function ProductForm({ producto }: Props) {
           </Campo>
         </div>
 
-        <label className="flex cursor-pointer items-start gap-3 rounded-sm border border-stone-200 bg-white p-4 transition-colors duration-200 hover:border-stone-300">
+        <label className="flex cursor-pointer items-start gap-3 rounded-sm border-[var(--border)] bg-[var(--bg-elevated)] p-4 transition-colors duration-200 hover:border-[var(--border)]">
           <input
             type="checkbox"
             {...form.register("is_active")}
@@ -358,7 +358,7 @@ export function ProductForm({ producto }: Props) {
           />
           <span>
             <span className="block text-sm font-medium">Publicado en el catálogo</span>
-            <span className="block text-xs text-stone-500">
+            <span className="block text-xs text-[var(--text-muted)]">
               Si lo desmarcas, el producto se guarda como borrador y no se muestra en la tienda.
             </span>
           </span>
@@ -470,8 +470,8 @@ export function ProductForm({ producto }: Props) {
                 className={cn(
                   "min-w-11 rounded-sm border px-3 py-2 text-sm transition-all duration-200 active:scale-[0.98]",
                   activa
-                    ? "border-terracota bg-terracota/10 font-medium text-terracota"
-                    : "border-stone-300 hover:border-stone-400 hover:bg-stone-50",
+                    ? "border-[var(--terracota)] bg-[var(--terracota)]/10 font-medium text-[var(--terracota)]"
+                    : "border-[var(--border)] hover:border-[var(--border)] hover:bg-[var(--border)]/10",
                 )}
               >
                 {talla}
@@ -491,33 +491,33 @@ export function ProductForm({ producto }: Props) {
                 value={nombreEdit}
                 onChange={(evento) => setNombreEdit(evento.target.value)}
                 placeholder="Nombre del color"
-                className="rounded-lg border border-stone-300 px-3 py-1.5 text-sm outline-none transition-all duration-200 focus:border-terracota focus:ring-2 focus:ring-terracota/15 sm:w-44"
+                className="rounded-lg border-[var(--border)] px-3 py-1.5 text-sm outline-none transition-all duration-200 focus:border-[var(--terracota)] focus:ring-2 focus:ring-[var(--terracota)]/15 sm:w-44"
               />
               <input
                 type="color"
                 value={hexEdit}
                 onChange={(evento) => setHexEdit(evento.target.value)}
                 aria-label="Tono del color"
-                className="h-9 w-11 shrink-0 cursor-pointer rounded-lg border border-stone-300 bg-white p-1"
+                className="h-9 w-11 shrink-0 cursor-pointer rounded-lg border-[var(--border)] bg-[var(--bg-elevated)] p-1"
               />
               <button
                 type="button"
                 onClick={guardarEdicion}
                 disabled={guardarColores.isPending}
-                className="grid size-8 shrink-0 place-items-center rounded-lg bg-terracota text-white transition-all duration-200 hover:brightness-110 active:scale-[0.95] disabled:opacity-60"
+                className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--terracota)] text-[var(--bg)] transition-all duration-200 hover:brightness-110 active:scale-[0.95] disabled:opacity-60"
               >
                 ✓
               </button>
               <button
                 type="button"
                 onClick={cancelarEdicion}
-                className="grid size-8 shrink-0 place-items-center rounded-lg border border-stone-300 bg-white text-carbon transition-all duration-200 hover:bg-stone-50 active:scale-[0.95]"
+                className="grid size-8 shrink-0 place-items-center rounded-lg border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text)] transition-all duration-200 hover:bg-[var(--border)]/10 active:scale-[0.95]"
               >
                 ✕
               </button>
             </div>
-            <p className="text-xs text-stone-500">
-              Editando color personalizado. Los cambios se aplican a los productos que lo usen.
+            <p className="text-xs text-[var(--text-muted)]">
+              Editando color personalizado. Los cambios se aplican a los productos que lo usan.
             </p>
           </div>
         ) : (
@@ -533,12 +533,12 @@ export function ProductForm({ producto }: Props) {
                     className={cn(
                       "flex items-center gap-2 rounded-sm border px-3 py-2 text-sm transition-all duration-200 active:scale-[0.98]",
                       activo
-                        ? "border-terracota bg-terracota/10 font-medium text-terracota"
-                        : "border-stone-300 hover:border-stone-400 hover:bg-stone-50",
+                        ? "border-[var(--terracota)] bg-[var(--terracota)]/10 font-medium text-[var(--terracota)]"
+                        : "border-[var(--border)] hover:border-[var(--border)] hover:bg-[var(--border)]/10",
                     )}
                   >
                     <span
-                      className="size-4 rounded-full border border-carbon/20"
+                      className="size-4 rounded-full border-[var(--text)]/20"
                       style={{ backgroundColor: color.hex }}
                       aria-hidden
                     />
@@ -551,7 +551,7 @@ export function ProductForm({ producto }: Props) {
                         type="button"
                         onClick={() => iniciarEdicion(color)}
                         aria-label={`Editar el color ${color.name}`}
-                        className="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full border border-stone-300 bg-white text-stone-500 opacity-0 shadow-sm transition-all duration-200 hover:border-terracota hover:text-terracota focus-visible:opacity-100 group-hover:opacity-100 max-sm:opacity-100"
+                        className="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-muted)] opacity-0 shadow-sm transition-all duration-200 hover:border-[var(--terracota)] hover:text-[var(--terracota)] focus-visible:opacity-100 group-hover:opacity-100 max-sm:opacity-100"
                       >
                         <Edit2 className="size-3" aria-hidden />
                       </button>
@@ -559,7 +559,7 @@ export function ProductForm({ producto }: Props) {
                         type="button"
                         onClick={() => eliminarColor(color.name)}
                         aria-label={`Eliminar el color ${color.name}`}
-                        className="absolute right-1 top-1 grid size-5 place-items-center rounded-full border border-stone-300 bg-white text-stone-500 opacity-0 shadow-sm transition-all duration-200 hover:border-terracota hover:text-terracota focus-visible:opacity-100 group-hover:opacity-100 max-sm:opacity-100"
+                        className="absolute right-1 top-1 grid size-5 place-items-center rounded-full border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-muted)] opacity-0 shadow-sm transition-all duration-200 hover:border-[var(--terracota)] hover:text-[var(--terracota)] focus-visible:opacity-100 group-hover:opacity-100 max-sm:opacity-100"
                       >
                         <X className="size-3" aria-hidden />
                       </button>
@@ -579,7 +579,7 @@ export function ProductForm({ producto }: Props) {
               value={nuevoHex}
               onChange={(evento) => setNuevoHex(evento.target.value)}
               aria-label="Tono del nuevo color"
-              className="h-9 w-11 shrink-0 cursor-pointer rounded-lg border border-stone-300 bg-white p-1"
+              className="h-9 w-11 shrink-0 cursor-pointer rounded-lg border-[var(--border)] bg-[var(--bg-elevated)] p-1"
             />
             <input
               type="text"
@@ -592,14 +592,14 @@ export function ProductForm({ producto }: Props) {
                 }
               }}
               placeholder="Agregar color..."
-              className="w-full min-w-0 rounded-lg border border-stone-300 px-3 py-1.5 text-sm outline-none transition-all duration-200 placeholder:text-stone-400 focus:border-terracota focus:ring-2 focus:ring-terracota/15 sm:w-44"
+              className="w-full min-w-0 rounded-lg border-[var(--border)] px-3 py-1.5 text-sm outline-none transition-all duration-200 placeholder:text-[var(--text-muted)]/70 focus:border-[var(--terracota)] focus:ring-2 focus:ring-[var(--terracota)]/15 sm:w-44"
             />
             <button
               type="button"
               onClick={agregarColor}
               disabled={guardarColores.isPending}
               aria-label="Agregar color"
-              className="grid size-8 shrink-0 place-items-center rounded-lg bg-terracota text-white transition-all duration-200 hover:brightness-110 active:scale-[0.95] disabled:opacity-60"
+              className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--terracota)] text-[var(--bg)] transition-all duration-200 hover:brightness-110 active:scale-[0.95] disabled:opacity-60"
             >
               <Plus className="size-4" aria-hidden />
             </button>
@@ -617,18 +617,18 @@ export function ProductForm({ producto }: Props) {
         />
       </Seccion>
 
-      <div className="flex flex-col gap-3 border-t border-stone-200 pt-5 sm:flex-row sm:items-center sm:justify-end">
-        <p className="text-xs text-stone-500 sm:mr-auto">* Campos obligatorios</p>
+      <div className="flex flex-col gap-3 border-t-[var(--border)] pt-5 sm:flex-row sm:items-center sm:justify-end">
+        <p className="text-xs text-[var(--text-muted)] sm:mr-auto">* Campos obligatorios</p>
         <Link
           href="/admin/productos"
-          className="rounded-sm border border-stone-300 bg-white px-6 py-3 text-center text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300 ease-out hover:border-carbon hover:shadow-sm active:scale-[0.98]"
+          className="rounded-sm border-[var(--border)] bg-[var(--bg-elevated)] px-6 py-3 text-center text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300 ease-out hover:border-[var(--text)] hover:shadow-sm active:scale-[0.98]"
         >
           Cancelar
         </Link>
         <button
           type="submit"
           disabled={guardar.isPending}
-          className="inline-flex items-center justify-center gap-2 rounded-sm bg-carbon px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-hueso transition-all duration-300 ease-out hover:scale-[1.01] hover:bg-carbon-suave active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-sm bg-[var(--text)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--bg)] transition-all duration-300 ease-out hover:scale-[1.01] hover:bg-[var(--text)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {guardar.isPending && <Loader2 className="size-4 animate-spin" aria-hidden />}
           {guardar.isPending ? "Guardando…" : producto ? "Guardar cambios" : "Crear producto"}

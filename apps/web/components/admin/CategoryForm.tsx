@@ -63,7 +63,7 @@ export function CategoryForm({ categoria, onTerminado }: Props) {
         },
         () => avisar("aviso", "Escribe el nombre de la categoría."),
       )}
-      className="space-y-4 rounded-sm border border-stone-200 bg-tarjeta p-4 shadow-sm"
+      className="space-y-4 rounded-sm border-[var(--border)] bg-[var(--bg-card)] p-4 shadow-sm"
       noValidate
     >
       {error && <Alerta>{error}</Alerta>}
@@ -94,7 +94,7 @@ export function CategoryForm({ categoria, onTerminado }: Props) {
           <button
             type="button"
             onClick={() => form.setValue("slug", generarSlug(nombre), { shouldValidate: true })}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-stone-300 bg-white px-3 text-xs font-medium transition-all duration-200 hover:border-carbon hover:bg-stone-50 active:scale-[0.98]"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border-[var(--border)] bg-[var(--bg-elevated)] px-3 text-xs font-medium transition-all duration-200 hover:border-[var(--text)] hover:bg-[var(--border)]/10 active:scale-[0.98]"
           >
             <Wand2 className="size-3.5" aria-hidden />
             Generar
@@ -127,18 +127,18 @@ export function CategoryForm({ categoria, onTerminado }: Props) {
       </div>
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-end">
-        <p className="text-xs text-stone-500 sm:mr-auto">* Campos obligatorios</p>
+        <p className="text-xs text-[var(--text-muted)] sm:mr-auto">* Campos obligatorios</p>
         <button
           type="button"
           onClick={onTerminado}
-          className="rounded-sm border border-stone-300 bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] transition-all duration-200 hover:border-carbon hover:shadow-sm active:scale-[0.98]"
+          className="rounded-sm border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] transition-all duration-200 hover:border-[var(--text)] hover:bg-[var(--border)]/10 active:scale-[0.98]"
         >
           Cancelar
         </button>
         <button
           type="submit"
           disabled={guardar.isPending}
-          className="rounded-sm bg-carbon px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-hueso transition-all duration-200 hover:scale-[1.01] hover:bg-carbon-suave active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-sm bg-[var(--text)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-[var(--bg)] transition-all duration-200 hover:scale-[1.01] hover:bg-[var(--text)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {guardar.isPending ? "Guardando…" : categoria ? "Guardar" : "Agregar"}
         </button>

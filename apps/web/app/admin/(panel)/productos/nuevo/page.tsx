@@ -7,7 +7,7 @@ export default function NuevoProductoPage() {
       <header>
         <Link
           href="/admin/productos"
-          className="text-xs uppercase tracking-[0.2em] text-carbon/50 transition-colors hover:text-cuero"
+          className="text-xs uppercase tracking-[0.2em] text-[var(--text)]/50 transition-colors hover:text-[var(--terracota)]"
         >
           ← Productos
         </Link>

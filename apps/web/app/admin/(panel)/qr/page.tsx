@@ -109,9 +109,9 @@ export default function QrPage() {
   return (
     <div className="space-y-8">
       <header>
-        <p className="text-xs uppercase tracking-[0.3em] text-cuero">Difusión</p>
+        <p className="text-xs uppercase tracking-[0.3em] text-[var(--terracota)]">Difusión</p>
         <h1 className="mt-2 font-display text-3xl">Código QR</h1>
-        <p className="mt-2 max-w-xl text-sm text-carbon/60">
+        <p className="mt-2 max-w-xl text-sm text-[var(--text)]/60">
           Escanea para ver el catálogo BOOZ. Imprímelo en el escaparate, tarjetas o etiquetas para
           que tus clientes abran la tienda con la cámara del teléfono.
         </p>
@@ -136,8 +136,8 @@ export default function QrPage() {
 
           {error && <Alerta>{error}</Alerta>}
 
-          <div className="border border-carbon/10 bg-white p-4 text-sm text-carbon/60">
-            <p className="font-medium text-carbon">Consejo de impresión</p>
+          <div className="border-[var(--text)]/10 bg-[var(--bg-elevated)] p-4 text-sm text-[var(--text)]/60">
+            <p className="font-medium text-[var(--text)]">Consejo de impresión</p>
             <p className="mt-1">
               Usa al menos 3 cm de lado y deja un margen blanco alrededor. Prueba el QR impreso con
               dos teléfonos antes de mandarlo a producción.
@@ -147,7 +147,7 @@ export default function QrPage() {
 
         <section
           aria-label="Vista previa del código QR"
-          className="border border-carbon/10 bg-white p-6 text-center"
+          className="border-[var(--text)]/10 bg-[var(--bg-elevated)] p-6 text-center"
         >
           {imagen ? (
             <canvas
@@ -156,7 +156,7 @@ export default function QrPage() {
               className="mx-auto aspect-square w-full max-w-64"
             />
           ) : (
-            <div className="mx-auto flex aspect-square w-full max-w-64 items-center justify-center bg-carbon/5 text-xs text-carbon/40">
+            <div className="mx-auto flex aspect-square w-full max-w-64 items-center justify-center bg-[var(--text)]/5 text-xs text-[var(--text)]/40">
               Generando…
             </div>
           )}
@@ -164,7 +164,7 @@ export default function QrPage() {
           <button
             onClick={descargarPng}
             disabled={!imagen}
-            className="mt-6 flex items-center justify-center gap-2 bg-carbon px-5 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-hueso transition-colors hover:bg-carbon-suave aria-disabled:pointer-events-none aria-disabled:opacity-50"
+            className="mt-6 flex items-center justify-center gap-2 bg-[var(--text)] px-5 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--bg)] transition-colors hover:bg-[var(--text)] aria-disabled:pointer-events-none aria-disabled:opacity-50"
           >
             <Download className="size-4" aria-hidden />
             Descargar PNG

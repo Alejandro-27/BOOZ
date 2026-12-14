@@ -78,12 +78,12 @@ export default async function CatalogoPage({ searchParams }: Props) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
       <header>
-        <p className="font-display text-sm text-oxblood">Catálogo</p>
-        <h1 className="titulo-display mt-3 font-display tracking-tight text-carbon">
+        <p className="font-display text-sm text-[var(--terracota)]">Catálogo</p>
+        <h1 className="titulo-display mt-3 font-display tracking-tight text-[var(--text)]">
           Calzado de vestir
         </h1>
-        <span aria-hidden className="mt-5 block h-px w-6 bg-laton" />
-        <p className="mt-5 max-w-xl text-base leading-relaxed text-pizarra">
+        <span aria-hidden className="mt-5 block h-px w-6 bg-[var(--laton)]" />
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--text-muted)]">
           Filtra por categoría, talla, color y precio para encontrar tu próximo par.
         </p>
       </header>
@@ -108,7 +108,7 @@ async function Listado({ datos }: { datos: Promise<ResultadoProductos> }) {
     return (
       <p
         role="alert"
-        className="rounded-sm border border-oxblood/30 bg-oxblood/5 px-4 py-3 text-sm text-oxblood"
+        className="rounded-sm border-[var(--terracota)]/30 bg-[var(--terracota)]/5 px-4 py-3 text-sm text-[var(--terracota)]"
       >
         {error}
       </p>
@@ -117,16 +117,16 @@ async function Listado({ datos }: { datos: Promise<ResultadoProductos> }) {
 
   if (productos.length === 0) {
     return (
-      <div className="rounded-2xl border border-stone-200 px-6 py-16 text-center">
+      <div className="rounded-2xl border-[var(--border)] px-6 py-16 text-center">
         <p className="font-display text-xl">No encontramos productos con esos filtros</p>
-        <p className="mt-2 text-sm text-pizarra">Prueba con otra talla, color o rango de precio.</p>
+        <p className="mt-2 text-sm text-[var(--text-muted)]">Prueba con otra talla, color o rango de precio.</p>
       </div>
     );
   }
 
   return (
     <>
-      <p className="mb-5 text-sm text-pizarra">
+      <p className="mb-5 text-sm text-[var(--text-muted)]">
         {productos.length} {productos.length === 1 ? "modelo" : "modelos"}
       </p>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-6">

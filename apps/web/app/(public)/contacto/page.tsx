@@ -14,12 +14,12 @@ export default async function ContactoPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-6 py-14 sm:py-20">
-      <p className="font-display text-sm text-oxblood">Contacto</p>
-      <h1 className="titulo-display mt-3 font-display leading-[1.05] tracking-tight text-carbon">
+      <p className="font-display text-sm text-[var(--terracota)]">Contacto</p>
+      <h1 className="titulo-display mt-3 font-display leading-[1.05] tracking-tight text-[var(--text)]">
         Estamos para ayudarte
       </h1>
-      <span aria-hidden className="mt-6 block h-px w-6 bg-laton" />
-      <p className="mt-6 max-w-xl text-base leading-relaxed text-pizarra">
+      <span aria-hidden className="mt-6 block h-px w-6 bg-[var(--laton)]" />
+      <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--text-muted)]">
         Escríbenos para consultar disponibilidad, tallas o el estado de tu pedido.
       </p>
 
@@ -29,16 +29,16 @@ export default async function ContactoPage() {
             href={`https://wa.me/${numeroWhatsApp}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-start gap-3 rounded-2xl border border-carbon/10 p-5 transition-colors hover:border-cuero"
+            className="flex items-start gap-3 rounded-2xl border-[var(--text)]/10 p-5 transition-colors hover:border-[var(--terracota)]"
           >
             <MessageCircle
-              className="mt-0.5 size-5 shrink-0 text-oxblood"
+              className="mt-0.5 size-5 shrink-0 text-[var(--terracota)]"
               strokeWidth={1.5}
               aria-hidden
             />
             <div>
-              <p className="text-sm text-pizarra">WhatsApp</p>
-              <p className="mt-1 text-base font-medium text-carbon">{configuracion?.whatsapp}</p>
+              <p className="text-sm text-[var(--text-muted)]">WhatsApp</p>
+              <p className="mt-1 text-base font-medium text-[var(--text)]">{configuracion?.whatsapp}</p>
             </div>
           </a>
         )}
@@ -46,12 +46,12 @@ export default async function ContactoPage() {
         {configuracion?.email && (
           <a
             href={`mailto:${configuracion.email}`}
-            className="flex items-start gap-3 rounded-2xl border border-carbon/10 p-5 transition-colors hover:border-cuero"
+            className="flex items-start gap-3 rounded-2xl border-[var(--text)]/10 p-5 transition-colors hover:border-[var(--terracota)]"
           >
-            <Mail className="mt-0.5 size-5 shrink-0 text-oxblood" strokeWidth={1.5} aria-hidden />
+            <Mail className="mt-0.5 size-5 shrink-0 text-[var(--terracota)]" strokeWidth={1.5} aria-hidden />
             <div>
-              <p className="text-sm text-pizarra">Email</p>
-              <p className="mt-1 text-base font-medium text-carbon">{configuracion.email}</p>
+              <p className="text-sm text-[var(--text-muted)]">Email</p>
+              <p className="mt-1 text-base font-medium text-[var(--text)]">{configuracion.email}</p>
             </div>
           </a>
         )}
@@ -61,22 +61,22 @@ export default async function ContactoPage() {
             href={`https://instagram.com/${configuracion.instagram.replace(/^@/, "")}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-start gap-3 rounded-2xl border border-carbon/10 p-5 transition-colors hover:border-cuero"
+            className="flex items-start gap-3 rounded-2xl border-[var(--text)]/10 p-5 transition-colors hover:border-[var(--terracota)]"
           >
-            <AtSign className="mt-0.5 size-5 shrink-0 text-oxblood" strokeWidth={1.5} aria-hidden />
+            <AtSign className="mt-0.5 size-5 shrink-0 text-[var(--terracota)]" strokeWidth={1.5} aria-hidden />
             <div>
-              <p className="text-sm text-pizarra">Instagram</p>
-              <p className="mt-1 text-base font-medium text-carbon">{configuracion.instagram}</p>
+              <p className="text-sm text-[var(--text-muted)]">Instagram</p>
+              <p className="mt-1 text-base font-medium text-[var(--text)]">{configuracion.instagram}</p>
             </div>
           </a>
         )}
 
         {(configuracion?.address || configuracion?.city) && (
-          <div className="flex items-start gap-3 rounded-2xl border border-carbon/10 p-5">
-            <MapPin className="mt-0.5 size-5 shrink-0 text-oxblood" strokeWidth={1.5} aria-hidden />
+          <div className="flex items-start gap-3 rounded-2xl border-[var(--text)]/10 p-5">
+            <MapPin className="mt-0.5 size-5 shrink-0 text-[var(--terracota)]" strokeWidth={1.5} aria-hidden />
             <div>
-              <p className="text-sm text-pizarra">Ubicación</p>
-              <p className="mt-1 text-base font-medium text-carbon">
+              <p className="text-sm text-[var(--text-muted)]">Ubicación</p>
+              <p className="mt-1 text-base font-medium text-[var(--text)]">
                 {formatearUbicacion(configuracion?.address, configuracion?.city)}
               </p>
             </div>
@@ -84,11 +84,11 @@ export default async function ContactoPage() {
         )}
       </div>
 
-      <section className="mt-12 border-t border-carbon/10 pt-10">
-        <h2 className="titulo-seccion font-display tracking-tight text-carbon">
+      <section className="mt-12 border-t-[var(--text)]/10 pt-10">
+        <h2 className="titulo-seccion font-display tracking-tight text-[var(--text)]">
           Políticas de compra
         </h2>
-        <p className="prosa mt-4 whitespace-pre-line text-base leading-relaxed text-pizarra">
+        <p className="prosa mt-4 whitespace-pre-line text-base leading-relaxed text-[var(--text-muted)]">
           {configuracion?.policies ??
             "Envíos a todo el país en 3 a 5 días hábiles. Cambios sin costo dentro de los primeros 30 días. Garantía de 90 días por defectos de fabricación."}
         </p>

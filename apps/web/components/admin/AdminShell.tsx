@@ -41,9 +41,9 @@ interface PropsNavegacion {
 function Navegacion({ email, ruta, onNavegar, onCerrarSesion }: PropsNavegacion) {
   return (
     <>
-      <div className="border-b border-carbon/10 pb-4">
+      <div className="border-b-[var(--text)]/10 pb-4">
         <p className="font-display text-lg leading-tight">Panel</p>
-        <p className="mt-1 truncate text-xs text-carbon/50" title={email}>
+        <p className="mt-1 truncate text-xs text-[var(--text)]/50" title={email}>
           {email}
         </p>
       </div>
@@ -62,8 +62,8 @@ function Navegacion({ email, ruta, onNavegar, onCerrarSesion }: PropsNavegacion)
                   className={cn(
                     "flex items-center gap-3 border-l-4 px-3 py-2.5 text-sm transition-all duration-200",
                     activo
-                      ? "border-terracota bg-stone-200/50 font-medium text-carbon"
-                      : "border-transparent text-stone-600 hover:bg-stone-100 hover:text-carbon",
+                      ? "border-[var(--terracota)] bg-[var(--bg-elevated)]/50 font-medium text-[var(--text)]"
+                      : "border-transparent text-[var(--text-muted)] hover:bg-[var(--border)]/20 hover:text-[var(--text)]",
                   )}
                 >
                   <Icono className="size-4 shrink-0" aria-hidden />
@@ -75,12 +75,12 @@ function Navegacion({ email, ruta, onNavegar, onCerrarSesion }: PropsNavegacion)
         </ul>
       </nav>
 
-      <div className="mt-6 space-y-1 border-t border-carbon/10 pt-4">
+      <div className="mt-6 space-y-1 border-t-[var(--text)]/10 pt-4">
         <ThemeToggle className="mx-4" />
         <Link
           href="/"
           target="_blank"
-          className="flex items-center gap-3 border-l-4 border-transparent px-3 py-2.5 text-sm text-stone-600 transition-all duration-200 hover:bg-stone-100 hover:text-carbon"
+          className="flex items-center gap-3 border-l-4 border-transparent px-3 py-2.5 text-sm text-[var(--text-muted)] transition-all duration-200 hover:bg-[var(--border)]/20 hover:text-[var(--text)]"
         >
           <ExternalLink className="size-4 shrink-0" aria-hidden />
           Ver el sitio
@@ -88,7 +88,7 @@ function Navegacion({ email, ruta, onNavegar, onCerrarSesion }: PropsNavegacion)
         <button
           type="button"
           onClick={onCerrarSesion}
-          className="flex w-full items-center gap-3 border-l-4 border-transparent px-3 py-2.5 text-left text-sm text-terracota transition-all duration-200 hover:bg-terracota/5"
+          className="flex w-full items-center gap-3 border-l-4 border-transparent px-3 py-2.5 text-left text-sm text-[var(--terracota)] transition-all duration-200 hover:bg-[var(--terracota)]/5"
         >
           <LogOut className="size-4 shrink-0" aria-hidden />
           Cerrar sesión
@@ -111,8 +111,8 @@ export function AdminShell({ email, children }: Props) {
   };
 
   return (
-    <div className="min-h-dvh bg-hueso lg:grid lg:grid-cols-[240px_1fr]">
-      <aside className="hidden border-r border-carbon/10 bg-white p-4 lg:flex lg:flex-col">
+    <div className="min-h-dvh bg-[var(--bg)] lg:grid lg:grid-cols-[240px_1fr]">
+      <aside className="hidden border-r-[var(--text)]/10 bg-[var(--bg-elevated)] p-4 lg:flex lg:flex-col">
         <Navegacion
           email={email}
           ruta={ruta}
@@ -122,7 +122,7 @@ export function AdminShell({ email, children }: Props) {
       </aside>
 
       <div className="lg:hidden">
-        <header className="sticky top-0 z-40 flex items-center justify-between border-b border-carbon/10 bg-white px-4 py-3">
+        <header className="sticky top-0 z-40 flex items-center justify-between border-b-[var(--text)]/10 bg-[var(--bg-elevated)] px-4 py-3">
           <p className="font-display text-lg">Panel</p>
           <button
             type="button"
@@ -130,7 +130,7 @@ export function AdminShell({ email, children }: Props) {
             aria-expanded={abierto}
             aria-controls="menu-admin"
             aria-label="Abrir menú del panel"
-            className="rounded-full p-2 text-carbon hover:bg-carbon/5"
+            className="rounded-full p-2 text-[var(--text)] hover:bg-[var(--text)]/5"
           >
             <Menu className="size-5" aria-hidden />
           </button>
@@ -142,18 +142,18 @@ export function AdminShell({ email, children }: Props) {
               type="button"
               onClick={() => setAbierto(false)}
               aria-label="Cerrar menú del panel"
-              className="entrada-fondo absolute inset-0 bg-carbon/50"
+              className="entrada-fondo absolute inset-0 bg-[var(--text)]/50"
             />
             <aside
               id="menu-admin"
-              className="entrada-drawer relative flex h-full w-72 max-w-[85%] flex-col overflow-y-auto bg-white p-4 shadow-xl"
+              className="entrada-drawer relative flex h-full w-72 max-w-[85%] flex-col overflow-y-auto bg-[var(--bg-elevated)] p-4 shadow-xl"
             >
               <div className="mb-2 flex justify-end">
                 <button
                   type="button"
                   onClick={() => setAbierto(false)}
                   aria-label="Cerrar menú del panel"
-                  className="rounded-full p-2 hover:bg-carbon/5"
+                  className="rounded-full p-2 hover:bg-[var(--text)]/5"
                 >
                   <X className="size-5" aria-hidden />
                 </button>

@@ -65,8 +65,8 @@ export default function CategoriasPage() {
     <div className="space-y-6">
       <header className="entrada-admin flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-terracota">
-            <span className="h-px w-6 bg-laton-fuerte" aria-hidden />
+          <p className="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-[var(--terracota)]">
+            <span className="h-px w-6 bg-[var(--laton)]" aria-hidden />
             Catálogo
           </p>
           <h1 className="mt-2 font-display text-3xl">Categorías</h1>
@@ -77,7 +77,7 @@ export default function CategoriasPage() {
             setEditando(null);
             setCreando(true);
           }}
-          className="inline-flex items-center gap-2 rounded-sm bg-carbon px-5 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-hueso transition-all duration-300 ease-out hover:scale-[1.01] hover:bg-carbon-suave active:scale-[0.98]"
+          className="inline-flex items-center gap-2 rounded-sm bg-[var(--text)] px-5 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--bg)] transition-all duration-300 ease-out hover:scale-[1.01] hover:bg-[var(--text)] active:scale-[0.98]"
         >
           <Plus className="size-4" aria-hidden />
           Nueva categoría
@@ -91,7 +91,7 @@ export default function CategoriasPage() {
 
       {(creando || editando) && (
         <section className="entrada-admin space-y-3">
-          <h2 className="border-b border-laton-fuerte pb-2 font-display text-xl">
+          <h2 className="border-b-[var(--laton)] pb-2 font-display text-xl">
             {editando ? "Editar categoría" : "Nueva categoría"}
           </h2>
           <CategoryForm categoria={editando ?? undefined} onTerminado={cerrarFormulario} />
@@ -105,7 +105,7 @@ export default function CategoriasPage() {
           </p>
           <ul
             aria-hidden
-            className="divide-y divide-stone-200 overflow-hidden rounded-sm border border-stone-200 bg-tarjeta shadow-sm"
+            className="divide-[var(--border)] overflow-hidden rounded-sm border-[var(--border)] bg-[var(--bg-card)] shadow-sm"
           >
             {Array.from({ length: 4 }).map((_, indice) => (
               <li
@@ -113,43 +113,43 @@ export default function CategoriasPage() {
                 className="flex animate-pulse items-center justify-between gap-4 p-4"
               >
                 <div className="min-w-0 flex-1 space-y-2">
-                  <div className="h-3 w-36 max-w-full rounded-full bg-stone-200" />
-                  <div className="h-2.5 w-24 max-w-full rounded-full bg-stone-200" />
+                  <div className="h-3 w-36 max-w-full rounded-full bg-[var(--bg-elevated)]/50" />
+                  <div className="h-2.5 w-24 max-w-full rounded-full bg-[var(--bg-elevated)]/50" />
                 </div>
-                <div className="h-11 w-32 shrink-0 rounded-sm bg-stone-200" />
+                <div className="h-11 w-32 shrink-0 rounded-sm bg-[var(--bg-elevated)]/50" />
               </li>
             ))}
           </ul>
         </>
       ) : categorias.length === 0 ? (
-        <div className="rounded-sm border border-stone-200 bg-tarjeta px-6 py-14 text-center shadow-sm">
-          <span className="mx-auto grid size-12 place-items-center rounded-full bg-terracota/10 text-terracota">
+        <div className="rounded-sm border-[var(--border)] bg-[var(--bg-card)] px-6 py-14 text-center shadow-sm">
+          <span className="mx-auto grid size-12 place-items-center rounded-full bg-[var(--terracota)]/10 text-[var(--terracota)]">
             <Tags className="size-6" aria-hidden />
           </span>
           <p className="mt-4 font-display text-xl">Todavía no hay categorías</p>
-          <p className="mt-2 text-sm text-stone-500">
+          <p className="mt-2 text-sm text-[var(--text-muted)]">
             Crea la primera para poder asignar productos.
           </p>
         </div>
       ) : (
-        <ul className="divide-y divide-stone-200 overflow-hidden rounded-sm border border-stone-200 bg-tarjeta shadow-sm">
+        <ul className="divide-[var(--border)] overflow-hidden rounded-sm border-[var(--border)] bg-[var(--bg-card)] shadow-sm">
           {categorias.map((categoria, indice) => {
             const cambiando = alternar.isPending && alternar.variables?.id === categoria.id;
 
             return (
               <li
                 key={categoria.id}
-                className="entrada-admin flex flex-col gap-3 p-4 transition-colors duration-200 hover:bg-stone-100 sm:flex-row sm:items-center sm:justify-between"
+                className="entrada-admin flex flex-col gap-3 p-4 transition-colors duration-200 hover:bg-[var(--border)]/10 sm:flex-row sm:items-center sm:justify-between"
                 style={{ animationDelay: `${Math.min(indice, 5) * 75}ms` }}
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="font-medium">{categoria.name}</p>
                     {!categoria.active && (
-                      <span className={`${claseBadge} bg-stone-200 text-stone-600`}>Inactiva</span>
+                      <span className={`${claseBadge} bg-[var(--border)]/20 text-[var(--text-muted)]`}>Inactiva</span>
                     )}
                   </div>
-                  <p className="truncate text-xs text-stone-500">
+                  <p className="truncate text-xs text-[var(--text-muted)]">
                     /{categoria.slug} · orden {categoria.display_order}
                   </p>
                 </div>
@@ -163,7 +163,7 @@ export default function CategoriasPage() {
                     }}
                     aria-label={`Editar ${categoria.name}`}
                     title="Editar"
-                    className={`${claseBotonIcono} text-stone-600 hover:border-carbon hover:text-carbon`}
+                    className={`${claseBotonIcono} text-[var(--text-muted)] hover:border-[var(--text)] hover:text-[var(--text)]`}
                   >
                     <Pencil className="size-4" aria-hidden />
                   </button>
@@ -178,7 +178,7 @@ export default function CategoriasPage() {
                         : `Activar ${categoria.name}`
                     }
                     title={categoria.active ? "Desactivar" : "Activar"}
-                    className={`${claseBotonIcono} text-stone-600 hover:border-carbon hover:text-carbon`}
+                    className={`${claseBotonIcono} text-[var(--text-muted)] hover:border-[var(--text)] hover:text-[var(--text)]`}
                   >
                     {cambiando ? (
                       <Loader2 className="size-4 animate-spin" aria-hidden />
@@ -205,7 +205,7 @@ export default function CategoriasPage() {
                       <button
                         type="button"
                         onClick={() => setConfirmando(null)}
-                        className="h-11 rounded-sm border border-stone-300 px-3 text-[11px] font-semibold uppercase tracking-wider transition-colors hover:border-carbon"
+                        className="h-11 rounded-sm border-[var(--border)] px-3 text-[11px] font-semibold uppercase tracking-wider transition-colors hover:border-[var(--text)]"
                       >
                         Cancelar
                       </button>
@@ -219,7 +219,7 @@ export default function CategoriasPage() {
                       }}
                       aria-label={`Eliminar ${categoria.name}`}
                       title="Eliminar"
-                      className={`${claseBotonIcono} text-terracota hover:border-terracota hover:bg-terracota/5`}
+                      className={`${claseBotonIcono} text-[var(--terracota)] hover:border-[var(--terracota)] hover:bg-[var(--terracota)]/5`}
                     >
                       <Trash2 className="size-4" aria-hidden />
                     </button>

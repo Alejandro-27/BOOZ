@@ -74,11 +74,11 @@ export default async function ProductoPage({ params }: Props) {
   return (
     <div className="mx-auto max-w-6xl px-6 py-10 sm:py-14">
       <nav aria-label="Ruta de navegación" className="mb-8 text-sm">
-        <Link href="/catalogo" className="text-pizarra transition-colors hover:text-oxblood">
+        <Link href="/catalogo" className="text-[var(--text-muted)] transition-colors hover:text-[var(--terracota)]">
           Catálogo
         </Link>
-        <span className="mx-2 text-carbon/30">/</span>
-        <span className="text-pizarra">{producto.name}</span>
+        <span className="mx-2 text-[var(--text)]/30">/</span>
+        <span className="text-[var(--text-muted)]">{producto.name}</span>
       </nav>
 
       <DetalleProducto producto={producto} whatsapp={configuracion?.whatsapp ?? ""} />

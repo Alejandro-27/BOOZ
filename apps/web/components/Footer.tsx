@@ -14,33 +14,33 @@ export function Footer({ configuracion }: Props) {
   const nombreTienda = configuracion?.name ?? "BOOZ";
 
   return (
-    <footer className="bg-carbon text-hueso">
+    <footer className="bg-[var(--text)] text-[var(--bg)]">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div className="sm:col-span-2">
           <div className="flex items-center gap-2">
             <Image src="/logo-64.webp" alt="BOOZ" width={32} height={32} sizes="32px" unoptimized />
-            <p className="font-display text-2xl">{nombreTienda}</p>
+            <p className="font-display text-2xl text-[var(--bg)]">{nombreTienda}</p>
           </div>
-          <p className="mt-2 max-w-sm text-sm text-hueso/70">
+          <p className="mt-2 max-w-sm text-sm text-[var(--bg)]/70">
             {configuracion?.slogan ?? "Calzado masculino de vestir, hecho con carácter."}
           </p>
         </div>
 
         <div>
-          <p className="text-sm font-medium text-laton">Navegación</p>
-          <ul className="mt-4 space-y-2 text-sm text-hueso/80">
+          <p className="text-sm font-medium text-[var(--laton)]">Navegación</p>
+          <ul className="mt-4 space-y-2 text-sm text-[var(--bg)]/80">
             <li>
-              <Link href="/catalogo" className="transition-colors hover:text-laton">
+              <Link href="/catalogo" className="transition-colors hover:text-[var(--laton)]">
                 Catálogo
               </Link>
             </li>
             <li>
-              <Link href="/nosotros" className="transition-colors hover:text-laton">
+              <Link href="/nosotros" className="transition-colors hover:text-[var(--laton)]">
                 Nosotros
               </Link>
             </li>
             <li>
-              <Link href="/contacto" className="transition-colors hover:text-laton">
+              <Link href="/contacto" className="transition-colors hover:text-[var(--laton)]">
                 Contacto
               </Link>
             </li>
@@ -48,15 +48,15 @@ export function Footer({ configuracion }: Props) {
         </div>
 
         <div>
-          <p className="text-sm font-medium text-laton">Contacto</p>
-          <ul className="mt-4 space-y-3 text-sm text-hueso/80">
+          <p className="text-sm font-medium text-[var(--laton)]">Contacto</p>
+          <ul className="mt-4 space-y-3 text-sm text-[var(--bg)]/80">
             {numeroWhatsApp && (
               <li>
                 <a
                   href={`https://wa.me/${numeroWhatsApp}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 transition-colors hover:text-laton"
+                  className="flex items-center gap-2 transition-colors hover:text-[var(--laton)]"
                 >
                   <MessageCircle className="size-4" strokeWidth={1.5} aria-hidden /> WhatsApp
                 </a>
@@ -66,7 +66,7 @@ export function Footer({ configuracion }: Props) {
               <li>
                 <a
                   href={`mailto:${configuracion.email}`}
-                  className="flex items-center gap-2 transition-colors hover:text-laton"
+                  className="flex items-center gap-2 transition-colors hover:text-[var(--laton)]"
                 >
                   <Mail className="size-4" strokeWidth={1.5} aria-hidden /> {configuracion.email}
                 </a>
@@ -78,7 +78,7 @@ export function Footer({ configuracion }: Props) {
                   href={`https://instagram.com/${configuracion.instagram.replace(/^@/, "")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 transition-colors hover:text-laton"
+                  className="flex items-center gap-2 transition-colors hover:text-[var(--laton)]"
                 >
                   <AtSign className="size-4" strokeWidth={1.5} aria-hidden />{" "}
                   {configuracion.instagram}
@@ -95,8 +95,8 @@ export function Footer({ configuracion }: Props) {
         </div>
       </div>
 
-      <div className="border-t border-hueso/10">
-        <p className="mx-auto max-w-6xl px-4 py-6 text-xs text-hueso/50">
+      <div className="border-t-[var(--bg)]/10">
+        <p className="mx-auto max-w-6xl px-4 py-6 text-xs text-[var(--bg)]/50">
           © {anio} {nombreTienda}. Todos los derechos reservados.
         </p>
       </div>

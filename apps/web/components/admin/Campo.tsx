@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export const claseInput =
-  "w-full rounded-sm border border-stone-300 bg-white px-3 py-2.5 text-sm text-carbon outline-none transition-all duration-200 placeholder:text-stone-400 focus:border-terracota focus:ring-2 focus:ring-terracota/15 disabled:opacity-60";
+  "w-full rounded-sm border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2.5 text-sm text-[var(--text)] outline-none transition-all duration-200 placeholder:text-[var(--text-muted)]/70 focus:border-[var(--terracota)] focus:ring-2 focus:ring-[var(--terracota)]/15 disabled:opacity-60";
 
 /** Píldora de estado para los listados del panel. */
 export const claseBadge =
@@ -10,7 +10,7 @@ export const claseBadge =
 
 /** Acción compacta de 44 px: icono con tooltip nativo. */
 export const claseBotonIcono =
-  "grid size-11 place-items-center rounded-sm border border-stone-300 bg-white transition-all duration-200 ease-out hover:scale-[1.05] active:scale-[0.95] disabled:cursor-not-allowed disabled:opacity-60";
+  "grid size-11 place-items-center rounded-sm border-[var(--border)] bg-[var(--bg-elevated)] transition-all duration-200 ease-out hover:scale-[1.05] active:scale-[0.95] disabled:cursor-not-allowed disabled:opacity-60";
 
 interface Props {
   etiqueta: string;
@@ -32,12 +32,12 @@ export function Campo({ etiqueta, htmlFor, error, ayuda, required, className, ch
         className={cn(
           "block text-xs font-medium uppercase tracking-[0.15em]",
           // Con error el label se tiñe para que el campo se ubique de un vistazo
-          error ? "text-terracota" : "text-carbon/70",
+          error ? "text-[var(--terracota)]" : "text-[var(--text-muted)]/70",
         )}
       >
         {etiqueta}
         {required && (
-          <span className="ml-0.5 text-terracota" aria-hidden>
+          <span className="ml-0.5 text-[var(--terracota)]" aria-hidden>
             *
           </span>
         )}
@@ -48,7 +48,7 @@ export function Campo({ etiqueta, htmlFor, error, ayuda, required, className, ch
           {error}
         </p>
       ) : ayuda ? (
-        <p className="text-xs text-carbon/50">{ayuda}</p>
+        <p className="text-xs text-[var(--text-muted)]/50">{ayuda}</p>
       ) : null}
     </div>
   );

@@ -78,7 +78,7 @@ export function LoginForm() {
             onClick={() => setVerPassword((visible) => !visible)}
             aria-label={verPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
             aria-pressed={verPassword}
-            className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-carbon/50 transition-colors hover:text-carbon"
+            className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-[var(--text)]/50 transition-colors hover:text-[var(--text)]"
           >
             {verPassword ? (
               <EyeOff className="size-4" strokeWidth={1.5} aria-hidden />
@@ -92,7 +92,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={enviando}
-        className="flex w-full items-center justify-center gap-2 bg-carbon px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-hueso transition-colors hover:bg-carbon-suave disabled:cursor-not-allowed disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2 bg-[var(--text)] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--bg)] transition-colors hover:bg-[var(--text)] disabled:cursor-not-allowed disabled:opacity-60"
       >
         <LogIn className="size-4" aria-hidden />
         {enviando ? "Entrando…" : "Entrar"}
