@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { ProveedorAvisos } from "@/components/Toasts";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -53,14 +54,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="es"
       className={`${inter.variable} ${playfair.variable}`}
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
     >
       <head>
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="" />
       </head>
       <body className="font-sans antialiased">
-        <ProveedorAvisos>
-          <Providers>{children}</Providers>
-        </ProveedorAvisos>
+        <ThemeProvider>
+          <ProveedorAvisos>
+            <Providers>{children}</Providers>
+          </ProveedorAvisos>
+        </ThemeProvider>
       </body>
     </html>
   );

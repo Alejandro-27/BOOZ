@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { crearClienteNavegador } from "@/lib/supabase/client";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const ENLACES = [
   { href: "/admin", etiqueta: "Dashboard", icono: LayoutDashboard },
@@ -75,6 +76,7 @@ function Navegacion({ email, ruta, onNavegar, onCerrarSesion }: PropsNavegacion)
       </nav>
 
       <div className="mt-6 space-y-1 border-t border-carbon/10 pt-4">
+        <ThemeToggle className="mx-4" />
         <Link
           href="/"
           target="_blank"

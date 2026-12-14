@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, MessageCircle, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "./ThemeToggle";
 
 const ENLACES = [
   { href: "/", etiqueta: "Inicio" },
@@ -74,6 +75,8 @@ export function Navbar({ nombreTienda, whatsapp }: Props) {
               <MessageCircle className="size-5" strokeWidth={1.5} aria-hidden />
             </a>
           )}
+
+          <ThemeToggle />
 
           <button
             type="button"

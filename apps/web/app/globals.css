@@ -19,14 +19,71 @@
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
+/* ============================================================================
+   Tokens de tema claro/oscuro (variables CSS).
+   Se usan en toda la app para cambiar de tema sin re-renderizar componentes.
+   Los valores de modo claro mantienen la paleta "Bone & Espresso" original;
+   los de modo oscuro son una interpretación oscura de la misma paleta.
+   ============================================================================ */
+
+/* Modo claro (valores por defecto de la paleta actual) */
+:root {
+  --bg: var(--color-hueso);           /* #f5f5f0 fondo base */
+  --bg-card: var(--color-tarjeta);    /* #fafaf8 fondo de tarjetas */
+  --bg-elevated: #ffffff;             /* #ffffff fondo elevado (paneles, modales) */
+  --text: var(--color-carbon);        /* #1c1917 texto principal */
+  --text-muted: var(--color-pizarra); /* #57534e texto secundario */
+  --border: var(--color-laton);       /* #a8a29e bordes suaves */
+  --terracota: var(--color-terracota);/* #9a3412 acentos */
+  --laton: var(--color-laton-fuerte); /* #b49759 latón fuerte */
+}
+
+/* Modo oscuro */
+[data-theme="dark"] {
+  --bg: #1a1816;           /* fondo base oscuro */
+  --bg-card: #242019;      /* fondo de tarjetas oscuro */
+  --bg-elevated: #2d2820;  /* fondo elevado oscuro */
+  --text: #f5f0e8;         /* texto principal claro */
+  --text-muted: #a8a29e;   /* texto secundario claro */
+  --border: #3d362e;       /* bordes suaves oscuros */
+  --terracota: #c2410c;    /* acento terracota oscuro */
+  --laton: #d4b87a;        /* latón claro para contraste oscuro */
+}
+
+/* Fallback para usuarios sin JavaScript: si el SO pide oscuro, aplicarlo */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1816;
+    --bg-card: #242019;
+    --bg-elevated: #2d2820;
+    --text: #f5f0e8;
+    --text-muted: #a8a29e;
+    --border: #3d362e;
+    --terracota: #c2410c;
+    --laton: #d4b87a;
+  }
+}
+
+/* Transición suave solo durante el cambio de tema (no en cada hover) */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease !important;
+}
+
+/* ============================================================================
+   Fin de tokens de tema
+   ============================================================================ */
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: var(--color-hueso);
-    color: var(--color-carbon);
+    background-color: var(--bg, var(--color-hueso));
+    color: var(--text, var(--color-carbon));
     line-height: 1.5;
   }
 
