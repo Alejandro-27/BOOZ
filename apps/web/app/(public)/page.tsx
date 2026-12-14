@@ -45,7 +45,7 @@ export default async function InicioPage() {
             </h1>
             <span aria-hidden className="mt-6 block h-px w-6 bg-[var(--laton)]" />
             <p className="prosa mt-6 max-w-lg text-lg leading-relaxed text-[var(--text-muted)]">
-              El primer detalle que notan. El último que olvidan.
+              El primer detalle que notan y el último que olvidan.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               <Link
