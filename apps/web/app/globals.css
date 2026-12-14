@@ -26,7 +26,7 @@
    los de modo oscuro son una interpretación oscura de la misma paleta.
    ============================================================================ */
 
-/* Modo claro (valores por defecto de la paleta actual) */
+/* Modo claro (valores por defecto de la paleta actual, siempre aplican salvo que se anulen) */
 :root {
   --bg: var(--color-hueso);           /* #f5f5f0 fondo base */
   --bg-card: var(--color-tarjeta);    /* #fafaf8 fondo de tarjetas */
@@ -38,7 +38,8 @@
   --laton: var(--color-laton-fuerte); /* #b49759 latón fuerte */
 }
 
-/* Modo oscuro */
+/* Modo oscuro: solo aplica cuando el usuario elige "dark" explícitamente
+   (next-themes escribe data-theme="dark" en <html>). */
 [data-theme="dark"] {
   --bg: #1a1816;           /* fondo base oscuro */
   --bg-card: #242019;      /* fondo de tarjetas oscuro */
@@ -50,9 +51,11 @@
   --laton: #d4b87a;        /* latón claro para contraste oscuro */
 }
 
-/* Fallback para usuarios sin JavaScript: si el SO pide oscuro, aplicarlo */
+/* Fallback sin JavaScript: si el SO pide oscuro Y el usuario NO ha elegido
+   explícitamente (no hay data-theme), aplicar oscuro.
+   Si el usuario eligió "light", data-theme="light" bloquea este bloque. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     --bg: #1a1816;
     --bg-card: #242019;
     --bg-elevated: #2d2820;
