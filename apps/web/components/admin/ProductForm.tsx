@@ -11,6 +11,7 @@ import {
   AlignLeft,
   BadgeDollarSign,
   Check,
+  Edit2,
   Images,
   Info,
   Loader2,
@@ -93,6 +94,11 @@ export function ProductForm({ producto }: Props) {
   const [nuevoColor, setNuevoColor] = useState("");
   const [nuevoHex, setNuevoHex] = useState("#808080");
 
+  // Modo edición de un color personalizado existente
+  const [editandoColor, setEditandoColor] = useState<string | null>(null);
+  const [nombreEdit, setNombreEdit] = useState("");
+  const [hexEdit, setHexEdit] = useState("#808080");
+
   const guardarColores = useMutation({
     mutationFn: (coloresDisponibles: ProductColor[]) =>
       actualizarConfiguracion({ available_colors: coloresDisponibles }),
@@ -142,7 +148,9 @@ export function ProductForm({ producto }: Props) {
     );
   };
 
-  /** Agrega un color personalizado: lo persiste y lo selecciona de una vez. */
+  /** Agrega un color personalizado: lo persiste y lo selecciona de una vez. Envía
+   * el array COMPLETO de colores personalizados (no solo el nuevo) para evitar
+   * perder colores si hubo actualizaciones concurrentes. */
   const agregarColor = () => {
     const nombreColor = nuevoColor.trim();
 
@@ -153,25 +161,102 @@ export function ProductForm({ producto }: Props) {
     }
 
     const color: ProductColor = { name: nombreColor, hex: nuevoHex };
-    guardarColores.mutate([...personalizados, color]);
-    form.setValue("colors", [...colores, color], { shouldValidate: true });
-    setNuevoColor("");
+    guardarColores.mutate([...personalizados, color], {
+      onSuccess: () => {
+        form.setValue("colors", [...colores, color], { shouldValidate: true });
+        setNuevoColor("");
+      },
+      onError: (fallo) => {
+        const mensaje =
+          fallo instanceof Error ? fallo.message : "No se pudo agregar el color.";
+        avisar("error", mensaje);
+      },
+    });
   };
 
-  /** Quita un color personalizado de la lista y de la selección actual. */
-  const eliminarColor = (nombreColor: string) => {
-    guardarColores.mutate(
-      personalizados.filter((color) => color.name !== nombreColor),
-      { onSuccess: () => avisar("exito", "Color eliminado.") },
+  /** Entra en modo edición de un color personalizado existente. */
+  const iniciarEdicion = (color: ProductColor) => {
+    setEditandoColor(color.name);
+    setNombreEdit(color.name);
+    setHexEdit(color.hex);
+  };
+
+  /** Guarda los cambios de un color en edición. Si cambió el nombre, también se
+   * actualiza en los colores seleccionados del producto para mantener consistencia. */
+  const guardarEdicion = () => {
+    const nombreNuevo = nombreEdit.trim();
+
+    if (!nombreNuevo) {
+      avisar("error", "El nombre no puede estar vacío.");
+      return;
+    }
+
+    const colorExistente = personalizados.find((c) => c.name === editandoColor);
+    if (!colorExistente) {
+      setEditandoColor(null);
+      return;
+    }
+
+    const colorActualizado: ProductColor = {
+      name: nombreNuevo,
+      hex: hexEdit,
+    };
+
+    const siguientes = personalizados.map((c) =>
+      c.name === editandoColor ? colorActualizado : c,
     );
 
-    if (colores.some((color) => color.name === nombreColor)) {
-      form.setValue(
-        "colors",
-        colores.filter((color) => color.name !== nombreColor),
-        { shouldValidate: true },
-      );
-    }
+    guardarColores.mutate(siguientes, {
+      onSuccess: () => {
+        // Si cambió el nombre, actualizar también los colores seleccionados del producto
+        if (nombreNuevo !== editandoColor) {
+          form.setValue(
+            "colors",
+            colores.map((c) =>
+              c.name === editandoColor ? { ...c, name: nombreNuevo } : c,
+            ),
+            { shouldValidate: true },
+          );
+        }
+        setEditandoColor(null);
+      },
+      onError: (fallo) => {
+        const mensaje =
+          fallo instanceof Error ? fallo.message : "No se pudo editar el color.";
+        avisar("error", mensaje);
+      },
+    });
+  };
+
+  /** Cancela el modo edición sin guardar. */
+  const cancelarEdicion = () => {
+    setEditandoColor(null);
+    setNombreEdit("");
+    setHexEdit("#808080");
+  };
+
+  /** Quita un color personalizado de la lista y de la selección actual. Envía
+   * el array COMPLETO restante. */
+  const eliminarColor = (nombreColor: string) => {
+    const siguientes = personalizados.filter((color) => color.name !== nombreColor);
+
+    guardarColores.mutate(siguientes, {
+      onSuccess: () => {
+        avisar("exito", "Color eliminado.");
+        if (colores.some((color) => color.name === nombreColor)) {
+          form.setValue(
+            "colors",
+            colores.filter((color) => color.name === nombreColor),
+            { shouldValidate: true },
+          );
+        }
+      },
+      onError: (fallo) => {
+        const mensaje =
+          fallo instanceof Error ? fallo.message : "No se pudo eliminar el color.";
+        avisar("error", mensaje);
+      },
+    });
   };
 
   const errores = form.formState.errors;
@@ -397,77 +482,129 @@ export function ProductForm({ producto }: Props) {
       </Seccion>
 
       <Seccion titulo="Colores" icono={<Palette className="size-4 text-terracota" aria-hidden />}>
-        <div className="flex flex-wrap gap-2">
-          {listaColores.map((color) => {
-            const activo = colores.some((valor) => valor.name === color.name);
-            return (
-              <span key={color.name} className="group relative">
-                <button
-                  type="button"
-                  onClick={() => alternarColor({ name: color.name, hex: color.hex })}
-                  aria-pressed={activo}
-                  className={cn(
-                    "flex items-center gap-2 rounded-sm border px-3 py-2 text-sm transition-all duration-200 active:scale-[0.98]",
-                    activo
-                      ? "border-terracota bg-terracota/10 font-medium text-terracota"
-                      : "border-stone-300 hover:border-stone-400 hover:bg-stone-50",
-                  )}
-                >
-                  <span
-                    className="size-4 rounded-full border border-carbon/20"
-                    style={{ backgroundColor: color.hex }}
-                    aria-hidden
-                  />
-                  {color.name}
-                  {activo && <Check className="size-3.5" aria-hidden />}
-                </button>
-                {color.personalizado && (
+        {editandoColor ? (
+          // Modo edición: formulario para editar el color seleccionado
+          <div className="flex flex-wrap gap-2">
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                value={nombreEdit}
+                onChange={(evento) => setNombreEdit(evento.target.value)}
+                placeholder="Nombre del color"
+                className="rounded-lg border border-stone-300 px-3 py-1.5 text-sm outline-none transition-all duration-200 focus:border-terracota focus:ring-2 focus:ring-terracota/15 sm:w-44"
+              />
+              <input
+                type="color"
+                value={hexEdit}
+                onChange={(evento) => setHexEdit(evento.target.value)}
+                aria-label="Tono del color"
+                className="h-9 w-11 shrink-0 cursor-pointer rounded-lg border border-stone-300 bg-white p-1"
+              />
+              <button
+                type="button"
+                onClick={guardarEdicion}
+                disabled={guardarColores.isPending}
+                className="grid size-8 shrink-0 place-items-center rounded-lg bg-terracota text-white transition-all duration-200 hover:brightness-110 active:scale-[0.95] disabled:opacity-60"
+              >
+                ✓
+              </button>
+              <button
+                type="button"
+                onClick={cancelarEdicion}
+                className="grid size-8 shrink-0 place-items-center rounded-lg border border-stone-300 bg-white text-carbon transition-all duration-200 hover:bg-stone-50 active:scale-[0.95]"
+              >
+                ✕
+              </button>
+            </div>
+            <p className="text-xs text-stone-500">
+              Editando color personalizado. Los cambios se aplican a los productos que lo usen.
+            </p>
+          </div>
+        ) : (
+          <div className="flex flex-wrap gap-2">
+            {listaColores.map((color) => {
+              const activo = colores.some((valor) => valor.name === color.name);
+              return (
+                <span key={color.name} className="group relative">
                   <button
                     type="button"
-                    onClick={() => eliminarColor(color.name)}
-                    aria-label={`Eliminar el color ${color.name}`}
-                    className="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full border border-stone-300 bg-white text-stone-500 opacity-0 shadow-sm transition-all duration-200 hover:border-terracota hover:text-terracota focus-visible:opacity-100 group-hover:opacity-100 max-sm:opacity-100"
+                    onClick={() => alternarColor({ name: color.name, hex: color.hex })}
+                    aria-pressed={activo}
+                    className={cn(
+                      "flex items-center gap-2 rounded-sm border px-3 py-2 text-sm transition-all duration-200 active:scale-[0.98]",
+                      activo
+                        ? "border-terracota bg-terracota/10 font-medium text-terracota"
+                        : "border-stone-300 hover:border-stone-400 hover:bg-stone-50",
+                    )}
                   >
-                    <X className="size-3" aria-hidden />
+                    <span
+                      className="size-4 rounded-full border border-carbon/20"
+                      style={{ backgroundColor: color.hex }}
+                      aria-hidden
+                    />
+                    {color.name}
+                    {activo && <Check className="size-3.5" aria-hidden />}
                   </button>
-                )}
-              </span>
-            );
-          })}
-        </div>
+                  {color.personalizado && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => iniciarEdicion(color)}
+                        aria-label={`Editar el color ${color.name}`}
+                        className="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full border border-stone-300 bg-white text-stone-500 opacity-0 shadow-sm transition-all duration-200 hover:border-terracota hover:text-terracota focus-visible:opacity-100 group-hover:opacity-100 max-sm:opacity-100"
+                      >
+                        <Edit2 className="size-3" aria-hidden />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => eliminarColor(color.name)}
+                        aria-label={`Eliminar el color ${color.name}`}
+                        className="absolute right-1 top-1 grid size-5 place-items-center rounded-full border border-stone-300 bg-white text-stone-500 opacity-0 shadow-sm transition-all duration-200 hover:border-terracota hover:text-terracota focus-visible:opacity-100 group-hover:opacity-100 max-sm:opacity-100"
+                      >
+                        <X className="size-3" aria-hidden />
+                      </button>
+                    </>
+                  )}
+                </span>
+              );
+            })}
+          </div>
+        )}
 
         {/* En móvil el input ocupa el ancho disponible y el botón queda al final. */}
-        <div className="flex items-center gap-2">
-          <input
-            type="color"
-            value={nuevoHex}
-            onChange={(evento) => setNuevoHex(evento.target.value)}
-            aria-label="Tono del nuevo color"
-            className="h-9 w-11 shrink-0 cursor-pointer rounded-lg border border-stone-300 bg-white p-1"
-          />
-          <input
-            type="text"
-            value={nuevoColor}
-            onChange={(evento) => setNuevoColor(evento.target.value)}
-            onKeyDown={(evento) => {
-              if (evento.key === "Enter") {
-                evento.preventDefault();
-                agregarColor();
-              }
-            }}
-            placeholder="Agregar color..."
-            className="w-full min-w-0 rounded-lg border border-stone-300 px-3 py-1.5 text-sm outline-none transition-all duration-200 placeholder:text-stone-400 focus:border-terracota focus:ring-2 focus:ring-terracota/15 sm:w-44"
-          />
-          <button
-            type="button"
-            onClick={agregarColor}
-            disabled={guardarColores.isPending}
-            aria-label="Agregar color"
-            className="grid size-8 shrink-0 place-items-center rounded-lg bg-terracota text-white transition-all duration-200 hover:brightness-110 active:scale-[0.95] disabled:opacity-60"
-          >
-            <Plus className="size-4" aria-hidden />
-          </button>
-        </div>
+        {!editandoColor && (
+          <div className="flex items-center gap-2">
+            <input
+              type="color"
+              value={nuevoHex}
+              onChange={(evento) => setNuevoHex(evento.target.value)}
+              aria-label="Tono del nuevo color"
+              className="h-9 w-11 shrink-0 cursor-pointer rounded-lg border border-stone-300 bg-white p-1"
+            />
+            <input
+              type="text"
+              value={nuevoColor}
+              onChange={(evento) => setNuevoColor(evento.target.value)}
+              onKeyDown={(evento) => {
+                if (evento.key === "Enter") {
+                  evento.preventDefault();
+                  agregarColor();
+                }
+              }}
+              placeholder="Agregar color..."
+              className="w-full min-w-0 rounded-lg border border-stone-300 px-3 py-1.5 text-sm outline-none transition-all duration-200 placeholder:text-stone-400 focus:border-terracota focus:ring-2 focus:ring-terracota/15 sm:w-44"
+            />
+            <button
+              type="button"
+              onClick={agregarColor}
+              disabled={guardarColores.isPending}
+              aria-label="Agregar color"
+              className="grid size-8 shrink-0 place-items-center rounded-lg bg-terracota text-white transition-all duration-200 hover:brightness-110 active:scale-[0.95] disabled:opacity-60"
+            >
+              <Plus className="size-4" aria-hidden />
+            </button>
+          </div>
+        )}
       </Seccion>
 
       <Seccion titulo="Imágenes" icono={<Images className="size-4 text-terracota" aria-hidden />}>
