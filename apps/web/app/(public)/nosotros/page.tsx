@@ -28,7 +28,7 @@ export default async function NosotrosPage() {
           par de zapatos aporta.
         </p>
         <p>
-          Desde {ciudad} trabajamos con pieles de calidad y proveedores de confianza. Cada par pasa
+          Trabajamos con pieles de calidad y proveedores de confianza. Cada par pasa
           por una revisión antes de llegar a tus manos, porque los detalles son los que separan un
           zapato bonito de uno que quieres usar todos los días.
         </p>
