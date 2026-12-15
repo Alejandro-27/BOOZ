@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
+import { Reveal } from "@/components/Reveal";
 import { obtenerProductos, type ProductoConCategoria } from "@/lib/api";
 
 const BENEFICIOS = [
@@ -84,7 +85,7 @@ export default async function InicioPage() {
 
       {/* Beneficios: una línea, sin tarjetas */}
       <section className="border-y-[var(--text)]/10">
-        <div className="reveal-on-scroll mx-auto grid max-w-6xl gap-8 px-6 py-12 sm:grid-cols-3 sm:gap-12">
+        <Reveal className="mx-auto grid max-w-6xl gap-8 px-6 py-12 sm:grid-cols-3 sm:gap-12">
           {BENEFICIOS.map(({ titulo, descripcion }, i) => (
             <div key={titulo}>
               <p className="font-display text-xs text-[var(--text-muted)]">0{i + 1}</p>
@@ -92,7 +93,7 @@ export default async function InicioPage() {
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">{descripcion}</p>
             </div>
           ))}
-        </div>
+        </Reveal>
       </section>
 
       {/* Modelos destacados */}

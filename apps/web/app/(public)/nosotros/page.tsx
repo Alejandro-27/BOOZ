@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { obtenerConfiguracionSegura } from "@/lib/api";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Nosotros",
@@ -38,7 +39,7 @@ export default async function NosotrosPage() {
       </div>
 
       {/* Tres ideas, jerarquía despareja: la primera ocupa más ancho */}
-      <div className="reveal-on-scroll mt-14 grid gap-x-10 gap-y-8 border-t-[var(--text)]/10 pt-10 sm:grid-cols-2 lg:grid-cols-3">
+      <Reveal className="mt-14 grid gap-x-10 gap-y-8 border-t-[var(--text)]/10 pt-10 sm:grid-cols-2 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <p className="font-display text-2xl text-[var(--text)]">Selección cuidada</p>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
@@ -57,7 +58,7 @@ export default async function NosotrosPage() {
             Cambios sencillos y garantía en cada compra.
           </p>
         </div>
-      </div>
+      </Reveal>
 
       <div className="mt-14">
         <Link

@@ -131,19 +131,9 @@ html.theme-transitioning *::after {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    /* `backwards` y no `both`: antes de entrar retiene el estado invisible, y
-       al terminar suelta la propiedad `translate` para que el hover:-translate-y-1
-       de la tarjeta vuelva a mandar. animation-range de 0% a 100% para que el
-       reveal sea gradual a través de todo el viewport, no solo del primer 25%. */
-    .reveal-on-scroll {
-      animation: fluidReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-      animation-timeline: view();
-      animation-range: entry 0% cover 100%;
-    }
-  }
-}
+/* animation-timeline: view() removido: no es compatible con Safari/Firefox.
+   Los reveals ahora usan IntersectionObserver vía el hook useInView y el
+   componente Reveal, con clases de animación aplicadas en JS. */
 
 /* Entrada del panel: reutiliza fluidReveal (translate, no transform) y deja el
    retraso en manos de cada elemento con animationDelay en línea. */
@@ -182,7 +172,6 @@ html.theme-transitioning *::after {
 }
 
 @media print {
-  .reveal-on-scroll,
   .entrada-admin,
   .entrada-drawer,
   .entrada-fondo {

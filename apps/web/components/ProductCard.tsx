@@ -6,6 +6,7 @@ import { ZoomIn, ZoomOut } from "lucide-react";
 import { useState, type MouseEvent, type UIEvent } from "react";
 import type { ProductoConCategoria } from "@/lib/api";
 import { cn, formatearPrecio } from "@/lib/utils";
+import { useInView } from "@/hooks/useInView";
 
 interface Props {
   producto: ProductoConCategoria;
@@ -28,6 +29,11 @@ export function ProductCard({ producto, prioritaria = false }: Props) {
       ? Math.round((1 - producto.sale_price / producto.price) * 100)
       : null;
 
+  const { ref: cardRef, inView: cardInView } = useInView({
+    threshold: 0.1,
+    rootMargin: "0px 0px -10% 0px",
+  });
+
   /** El carrusel informa de la foto visible para los dots y el lector de pantalla. */
   const alDeslizar = (evento: UIEvent<HTMLDivElement>) => {
     const indice = Math.round(evento.currentTarget.scrollLeft / evento.currentTarget.clientWidth);
@@ -43,7 +49,14 @@ export function ProductCard({ producto, prioritaria = false }: Props) {
   };
 
   return (
-    <article className="product-card reveal-on-scroll group overflow-hidden rounded-2xl border-[var(--border)] bg-[var(--bg-card)] shadow-sm transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-lg active:scale-[0.98]">
+    <article
+      ref={cardRef as React.RefObject<HTMLDivElement>}
+      className={cn(
+        "product-card group overflow-hidden rounded-2xl border-[var(--border)] bg-[var(--bg-card)] shadow-sm transition-all duration-800 ease-out",
+        "hover:-translate-y-1 hover:shadow-lg active:scale-[0.98]",
+        cardInView ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-[2rem] scale-95",
+      )}
+    >
       <Link href={`/producto/${producto.slug}`} className="flex h-full flex-col">
         <div
           className={cn(
