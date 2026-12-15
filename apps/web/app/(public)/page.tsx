@@ -73,7 +73,7 @@ export default async function InicioPage() {
                   priority
                   fetchPriority="high"
                   sizes="(max-width: 640px) 100vw, 40vw"
-                  className="object-cover"
+                  className="object-cover hero-parallax"
                 />
               </div>
               <p className="mt-3 font-display text-xs text-[var(--text-muted)]">{destacado.name}</p>

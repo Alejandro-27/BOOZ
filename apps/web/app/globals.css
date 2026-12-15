@@ -135,11 +135,12 @@ html.theme-transitioning *::after {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     /* `backwards` y no `both`: antes de entrar retiene el estado invisible, y
        al terminar suelta la propiedad `translate` para que el hover:-translate-y-1
-       de la tarjeta vuelva a mandar. */
+       de la tarjeta vuelva a mandar. animation-range de 0% a 100% para que el
+       reveal sea gradual a través de todo el viewport, no solo del primer 25%. */
     .reveal-on-scroll {
-      animation: fluidReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      animation: fluidReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
       animation-timeline: view();
-      animation-range: entry 10% cover 25%;
+      animation-range: entry 0% cover 100%;
     }
   }
 }
@@ -195,3 +196,60 @@ html.theme-transitioning *::after {
   content-visibility: auto;
   contain-intrinsic-size: auto 360px;
 }
+
+/* ============================================================================
+   Lenis: smooth scroll premium.
+   Desactiva el scroll-behavior nativo del navegador para evitar conflictos
+   con Lenis, que maneja el scroll suavemente por su cuenta.
+   ============================================================================ */
+html {
+  scroll-behavior: auto !important;
+}
+
+/* Scrollbar personalizada: discreta y coherente con Bone & Espresso.
+   Solo se muestra cuando hay contenido que scrollar. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* ============================================================================
+   Parallax sutil en el hero: la imagen se mueve ligeramente más lento que el
+   texto al hacer scroll, creando profundidad sin marear.
+   ============================================================================ */
+.hero-parallax {
+  animation: heroParallax linear both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 100%;
+}
+
+@keyframes heroParallax {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8%); }
+}
+
+/* ============================================================================
+   Fin de parallax hero
+   ============================================================================ */

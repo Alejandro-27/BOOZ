@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { ProveedorAvisos } from "@/components/Toasts";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 const inter = Inter({
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="" />
       </head>
       <body className="font-sans antialiased">
+        <SmoothScroll />
         <ThemeProvider>
           <ProveedorAvisos>
             <Providers>{children}</Providers>

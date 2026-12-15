@@ -18,6 +18,7 @@
     "@tanstack/react-query": "^5.108.0",
     "@zapateria/shared": "workspace:*",
     "clsx": "^2.1.1",
+    "lenis": "^1.3.30",
     "lucide-react": "^1.75.0",
     "next": "^15.5.29",
     "next-cloudinary": "^7.1.1",
