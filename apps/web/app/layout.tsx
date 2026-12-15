@@ -6,6 +6,7 @@ import { Providers } from "@/components/Providers";
 import { ProveedorAvisos } from "@/components/Toasts";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Providers>{children}</Providers>
           </ProveedorAvisos>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
