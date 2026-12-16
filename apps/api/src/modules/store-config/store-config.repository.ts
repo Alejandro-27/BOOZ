@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { AppError } from "../../shared/errors";
 import type { StoreConfig, UpdateStoreConfigInput } from "./store-config.types";
+import type { ProductColor } from "@zapateria/shared";
 
 /** La configuración es una fila única con id fijo. */
 const ID_CONFIGURACION = 1;
@@ -40,5 +41,36 @@ export class StoreConfigRepository {
     }
 
     return data as StoreConfig;
+  }
+
+  /**
+   * Quita un color del array `colors` de todos los productos que lo contengan.
+   * Se llama cuando el admin elimina un color de store_config.available_colors
+   * para que no quede referenciado en productos existentes.
+   */
+  async removerColorDeProductos(nombreColor: string): Promise<void> {
+    const { data: productos, error } = await this.cliente
+      .from("products")
+      .select("id, colors")
+      .contains("colors", [{ name: nombreColor }]);
+
+    if (error) {
+      throw new AppError("No se pudo consultar los productos");
+    }
+
+    for (const producto of productos ?? []) {
+      const coloresActualizados = (producto.colors as ProductColor[]).filter(
+        (c) => c.name !== nombreColor
+      );
+
+      const { error: updateError } = await this.cliente
+        .from("products")
+        .update({ colors: coloresActualizados })
+        .eq("id", producto.id);
+
+      if (updateError) {
+        throw new AppError("No se pudo actualizar el producto");
+      }
+    }
   }
 }

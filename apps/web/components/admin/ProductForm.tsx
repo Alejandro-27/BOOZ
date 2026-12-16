@@ -551,7 +551,7 @@ export function ProductForm({ producto }: Props) {
                         type="button"
                         onClick={() => iniciarEdicion(color)}
                         aria-label={`Editar el color ${color.name}`}
-                        className="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-muted)] opacity-0 shadow-sm transition-all duration-200 hover:border-[var(--terracota)] hover:text-[var(--terracota)] focus-visible:opacity-100 group-hover:opacity-100 max-sm:opacity-100"
+                        className="absolute right-1 top-1 grid size-5 place-items-center rounded-full border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-muted)] opacity-0 shadow-sm transition-all duration-200 hover:border-[var(--terracota)] hover:text-[var(--terracota)] focus-visible:opacity-100 group-hover:opacity-100 max-sm:opacity-100"
                       >
                         <Edit2 className="size-3" aria-hidden />
                       </button>
@@ -559,7 +559,7 @@ export function ProductForm({ producto }: Props) {
                         type="button"
                         onClick={() => eliminarColor(color.name)}
                         aria-label={`Eliminar el color ${color.name}`}
-                        className="absolute right-1 top-1 grid size-5 place-items-center rounded-full border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-muted)] opacity-0 shadow-sm transition-all duration-200 hover:border-[var(--terracota)] hover:text-[var(--terracota)] focus-visible:opacity-100 group-hover:opacity-100 max-sm:opacity-100"
+                        className="absolute right-1 bottom-1 grid size-5 place-items-center rounded-full border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-muted)] opacity-0 shadow-sm transition-all duration-200 hover:border-[var(--terracota)] hover:text-[var(--terracota)] focus-visible:opacity-100 group-hover:opacity-100 max-sm:opacity-100"
                       >
                         <X className="size-3" aria-hidden />
                       </button>

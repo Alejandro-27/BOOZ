@@ -17,7 +17,23 @@ export class StoreConfigService {
   }
 
   async actualizar(input: UpdateStoreConfigInput): Promise<StoreConfig> {
-    await this.obtener();
-    return this.repositorio.update("1", input);
+    const existente = await this.obtener();
+    const resultado = await this.repositorio.update("1", input);
+
+    // Si se actualizaron colores disponibles, detectar cuáles se eliminaron
+    // y quitarlos de los productos que los referencian.
+    if (input.available_colors !== undefined) {
+      const coloresAnteriores = (existente.available_colors ?? []).map((c) => c.name);
+      const coloresNuevos = input.available_colors.map((c) => c.name);
+      const coloresEliminados = coloresAnteriores.filter(
+        (nombre) => !coloresNuevos.includes(nombre)
+      );
+
+      for (const nombreColor of coloresEliminados) {
+        await this.repositorio.removerColorDeProductos(nombreColor);
+      }
+    }
+
+    return resultado;
   }
 }
