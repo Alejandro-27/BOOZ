@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AtSign, Mail, MapPin, MessageCircle } from "lucide-react";
+import { Mail, MapPin, MessageCircle } from "lucide-react";
 import type { StoreConfig } from "@zapateria/shared";
 import { formatearUbicacion } from "@/lib/utils";
 
@@ -69,19 +69,6 @@ export function Footer({ configuracion }: Props) {
                   className="flex items-center gap-2 transition-colors hover:text-[var(--laton)]"
                 >
                   <Mail className="size-4" strokeWidth={1.5} aria-hidden /> {configuracion.email}
-                </a>
-              </li>
-            )}
-            {configuracion?.instagram && (
-              <li>
-                <a
-                  href={`https://instagram.com/${configuracion.instagram.replace(/^@/, "")}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 transition-colors hover:text-[var(--laton)]"
-                >
-                  <AtSign className="size-4" strokeWidth={1.5} aria-hidden />{" "}
-                  {configuracion.instagram}
                 </a>
               </li>
             )}

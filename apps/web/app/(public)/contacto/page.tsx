@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AtSign, Mail, MapPin, MessageCircle } from "lucide-react";
+import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { obtenerConfiguracionSegura } from "@/lib/api";
 import { formatearUbicacion } from "@/lib/utils";
 
@@ -52,21 +52,6 @@ export default async function ContactoPage() {
             <div>
               <p className="text-sm text-[var(--text-muted)]">Email</p>
               <p className="mt-1 text-base font-medium text-[var(--text)]">{configuracion.email}</p>
-            </div>
-          </a>
-        )}
-
-        {configuracion?.instagram && (
-          <a
-            href={`https://instagram.com/${configuracion.instagram.replace(/^@/, "")}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-start gap-3 rounded-2xl border-[var(--text)]/10 p-5 transition-colors hover:border-[var(--terracota)]"
-          >
-            <AtSign className="mt-0.5 size-5 shrink-0 text-[var(--terracota)]" strokeWidth={1.5} aria-hidden />
-            <div>
-              <p className="text-sm text-[var(--text-muted)]">Instagram</p>
-              <p className="mt-1 text-base font-medium text-[var(--text)]">{configuracion.instagram}</p>
             </div>
           </a>
         )}
