@@ -187,6 +187,7 @@ export function ConfigForm() {
             />
           </Campo>
 
+          {/* Instagram comentado temporalmente: no hay cuenta real aún
           <Campo etiqueta="Instagram" htmlFor="config-instagram" error={errores.instagram?.message}>
             <input
               id="config-instagram"
@@ -195,6 +196,7 @@ export function ConfigForm() {
               className={claseInput}
             />
           </Campo>
+          */}
 
           <Campo etiqueta="Ciudad" htmlFor="config-city" error={errores.city?.message}>
             <input id="config-city" {...form.register("city")} className={claseInput} />
