@@ -8,7 +8,7 @@ import {
   obtenerProducto,
   type ProductoConCategoria,
 } from "@/lib/api";
-import { urlCloudinary } from "@/lib/imagenes";
+import { urlCloudinaryOG } from "@/lib/imagenes";
 
 // ISR: revalida cada 60 segundos. La ficha es la página de mayor conversión;
 // así Vercel la sirve estática entre revalidaciones sin golpear Render.
@@ -26,19 +26,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const imagen = producto.images[0];
     // WhatsApp descarga esta imagen para la tarjeta: se pide ya optimizada
     // (las subidas nuevas guardan el secure_url original, sin transformar).
+    // IMPORTANTE: URL absoluta y f_jpg porque WhatsApp no lee WebP ni AVIF.
+    const urlBase = process.env.NEXT_PUBLIC_SITE_URL ?? "https://booz-shoes.vercel.app";
     const imagenOg = imagen
-      ? { url: urlCloudinary(imagen.url, 800), alt: imagen.alt || producto.name }
+      ? {
+          url: `${urlBase}${urlCloudinaryOG(imagen.url)}`,
+          alt: imagen.alt || producto.name,
+        }
       : undefined;
 
     return {
       title: producto.name,
       description: producto.short_description,
-      alternates: { canonical: `/producto/${producto.slug}` },
+      alternates: { canonical: `${urlBase}/producto/${producto.slug}` },
       openGraph: {
         type: "website",
         title: producto.name,
         description: producto.short_description,
-        url: `/producto/${producto.slug}`,
+        url: `${urlBase}/producto/${producto.slug}`,
         images: imagenOg ? [imagenOg] : undefined,
       },
       twitter: {
