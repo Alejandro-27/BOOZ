@@ -525,47 +525,101 @@ export function ProductForm({ producto }: Props) {
             {listaColores.map((color) => {
               const activo = colores.some((valor) => valor.name === color.name);
               return (
-                <span key={color.name} className="group relative">
-                  <button
-                    type="button"
+                <div key={color.name}>
+                  <div
                     onClick={() => alternarColor({ name: color.name, hex: color.hex })}
+                    role="button"
+                    tabIndex={0}
                     aria-pressed={activo}
                     className={cn(
-                      "flex items-center gap-2 rounded-sm border px-3 py-2 text-sm transition-all duration-200 active:scale-[0.98]",
+                      // Base: píldora flexible
+                      "group inline-flex items-center rounded-full border transition-all duration-200 cursor-pointer",
+                      // Tamaños responsive: 44px en móvil (WCAG), 36px en desktop
+                      "h-11 md:h-9",
+                      // Espaciado: espacio interno para botones en móvil, externos en desktop
+                      "pl-3 pr-1 md:pl-3 md:pr-8",
+                      // Estado seleccionado
                       activo
-                        ? "border-[var(--terracota)] bg-[var(--terracota)]/10 font-medium text-[var(--terracota)]"
-                        : "border-[var(--border)] hover:border-[var(--border)] hover:bg-[var(--border)]/10",
+                        ? "border-terracota bg-terracota/10 font-medium text-terracota"
+                        : "border-stone-300 bg-white text-carbon hover:border-stone-400",
                     )}
                   >
+                    {/* Punto de color */}
                     <span
-                      className="size-4 rounded-full border-[var(--text)]/20"
+                      className="w-4 h-4 rounded-full shrink-0 border border-black/10"
                       style={{ backgroundColor: color.hex }}
                       aria-hidden
                     />
-                    {color.name}
-                    {activo && <Check className="size-3.5" aria-hidden />}
-                  </button>
-                  {color.personalizado && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => iniciarEdicion(color)}
-                        aria-label={`Editar el color ${color.name}`}
-                        className="absolute right-1 top-1 grid size-5 place-items-center rounded-full border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-muted)] opacity-0 shadow-sm transition-all duration-200 hover:border-[var(--terracota)] hover:text-[var(--terracota)] focus-visible:opacity-100 group-hover:opacity-100 max-sm:opacity-100"
-                      >
-                        <Edit2 className="size-3" aria-hidden />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => eliminarColor(color.name)}
-                        aria-label={`Eliminar el color ${color.name}`}
-                        className="absolute right-1 bottom-1 grid size-5 place-items-center rounded-full border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-muted)] opacity-0 shadow-sm transition-all duration-200 hover:border-[var(--terracota)] hover:text-[var(--terracota)] focus-visible:opacity-100 group-hover:opacity-100 max-sm:opacity-100"
-                      >
-                        <X className="size-3" aria-hidden />
-                      </button>
-                    </>
-                  )}
-                </span>
+
+                    {/* Nombre del color */}
+                    <span className="ml-2 text-sm font-medium whitespace-nowrap">
+                      {color.name}
+                    </span>
+
+                    {/* Check de seleccionado */}
+                    {activo && (
+                      <Check className="ml-1.5 text-terracota shrink-0" />
+                    )}
+
+                    {/* ===== BOTONES MÓVIL: inline, siempre visibles, área táctil 44px ===== */}
+                    {color.personalizado && (
+                      <div className="md:hidden flex items-center gap-0.5 ml-1 pl-1 border-l border-stone-300/50">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            iniciarEdicion(color);
+                          }}
+                          aria-label={`Editar color ${color.name}`}
+                          className="w-8 h-8 rounded-full flex items-center justify-center
+                             text-stone-500 hover:text-terracota active:bg-terracota/10
+                             transition-colors"
+                        >
+                          <Edit2 className="size-4" strokeWidth={2} aria-hidden />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            eliminarColor(color.name);
+                          }}
+                          aria-label={`Eliminar color ${color.name}`}
+                          className="w-8 h-8 rounded-full flex items-center justify-center
+                             text-stone-500 hover:text-red-600 active:bg-red-50
+                             transition-colors"
+                        >
+                          <X className="size-4" strokeWidth={2} aria-hidden />
+                        </button>
+                      </div>
+                    )}
+
+                    {/* ===== BOTONES DESKTOP: esquinas, solo con hover ===== */}
+                    {color.personalizado && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => iniciarEdicion(color)}
+                          aria-label={`Editar el color ${color.name}`}
+                          className="hidden md:flex absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full
+                             bg-terracota text-white items-center justify-center
+                             opacity-0 group-hover:opacity-100 transition-opacity shadow-sm"
+                        >
+                          <Edit2 className="size-3" aria-hidden />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => eliminarColor(color.name)}
+                          aria-label={`Eliminar el color ${color.name}`}
+                          className="hidden md:flex absolute -bottom-1.5 -right-1.5 w-5 h-5 rounded-full
+                             bg-red-500 text-white items-center justify-center
+                             opacity-0 group-hover:opacity-100 transition-opacity shadow-sm"
+                        >
+                          <X className="size-3" aria-hidden />
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
               );
             })}
           </div>
