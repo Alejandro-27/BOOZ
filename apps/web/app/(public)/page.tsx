@@ -5,18 +5,18 @@ import { Reveal } from "@/components/Reveal";
 import { obtenerProductos, type ProductoConCategoria } from "@/lib/api";
 
 const BENEFICIOS = [
-  {
-    titulo: "Envíos a todo el país",
-    descripcion: "Recibe tu pedido en 3 a 5 días hábiles.",
-  },
-  {
-    titulo: "Cambios sin costo",
-    descripcion: "30 días para cambiar tu talla.",
-  },
-  {
-    titulo: "Garantía de 90 días",
-    descripcion: "Respaldamos cada par que vendemos.",
-  },
+  // {
+  //   titulo: "Envíos a todo el país",
+  //   descripcion: "Recibe tu pedido en 3 a 5 días hábiles.",
+  // },
+  // {
+  //   titulo: "Cambios sin costo",
+  //   descripcion: "30 días para cambiar tu talla.",
+  // },
+  // {
+  //   titulo: "Garantía de 90 días",
+  //   descripcion: "Respaldamos cada par que vendemos.",
+  // },
 ];
 
 // La vitrina se regenera cada 30 s: los cambios del panel se ven pronto sin
