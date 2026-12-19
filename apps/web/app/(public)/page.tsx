@@ -1,23 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
-import { Reveal } from "@/components/Reveal";
 import { obtenerProductos, type ProductoConCategoria } from "@/lib/api";
-
-const BENEFICIOS = [
-  // {
-  //   titulo: "Envíos a todo el país",
-  //   descripcion: "Recibe tu pedido en 3 a 5 días hábiles.",
-  // },
-  // {
-  //   titulo: "Cambios sin costo",
-  //   descripcion: "30 días para cambiar tu talla.",
-  // },
-  // {
-  //   titulo: "Garantía de 90 días",
-  //   descripcion: "Respaldamos cada par que vendemos.",
-  // },
-];
 
 // La vitrina se regenera cada 30 s: los cambios del panel se ven pronto sin
 // pagar una llamada a la API en cada visita.
@@ -83,7 +67,7 @@ export default async function InicioPage() {
         </div>
       </section>
 
-      {/* Beneficios: una línea, sin tarjetas */}
+      {/* Beneficios: una línea, sin tarjetas - COMENTADO temporalmente (sin datos reales) 
       <section className="border-y-[var(--text)]/10">
         <Reveal className="mx-auto grid max-w-6xl gap-8 px-6 py-12 sm:grid-cols-3 sm:gap-12">
           {BENEFICIOS.map(({ titulo, descripcion }, i) => (
@@ -95,6 +79,7 @@ export default async function InicioPage() {
           ))}
         </Reveal>
       </section>
+      */}
 
       {/* Modelos destacados */}
       {destacados.length > 0 && (
