@@ -26,11 +26,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const imagen = producto.images[0];
     // WhatsApp descarga esta imagen para la tarjeta: se pide ya optimizada
     // (las subidas nuevas guardan el secure_url original, sin transformar).
-    // IMPORTANTE: URL absoluta y f_jpg porque WhatsApp no lee WebP ni AVIF.
+    // IMPORTANTE: urlCloudinaryOG ya devuelve una URL absoluta de Cloudinary
+    // (https://res.cloudinary.com/...). No concatenar con metadataBase.
     const urlBase = process.env.NEXT_PUBLIC_SITE_URL ?? "https://booz-shoes.vercel.app";
     const imagenOg = imagen
       ? {
-          url: `${urlBase}${urlCloudinaryOG(imagen.url)}`,
+          url: urlCloudinaryOG(imagen.url),
           alt: imagen.alt || producto.name,
         }
       : undefined;
