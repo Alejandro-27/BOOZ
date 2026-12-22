@@ -20,27 +20,38 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
-const DESCRIPCION = "Catálogo digital de calzado masculino de vestir BOOZ en Arauca, Colombia.";
+const DESCRIPCION = "Sobrios por fuera. Audaces por dentro. Pocos modelos, ninguno accidental.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://booz-shoes.vercel.app"),
   title: {
-    default: "BOOZ",
+    default: "BOOZ — Calzado masculino de vestir, hecho con carácter",
     template: "%s | BOOZ",
   },
   description: DESCRIPCION,
+  keywords: ["calzado masculino", "zapatos de vestir", "BOOZ", "mocasín", "oxford"],
+  authors: [{ name: "BOOZ" }],
+  creator: "BOOZ",
+  publisher: "BOOZ",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "es_CO",
-    siteName: "BOOZ Shoes",
-    url: "/",
-    title: "BOOZ",
+    url: "https://booz-shoes.vercel.app",
+    siteName: "BOOZ",
+    title: "BOOZ — Calzado masculino de vestir, hecho con carácter",
     description: DESCRIPCION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "BOOZ",
-    description: DESCRIPCION,
+    title: "BOOZ — Calzado masculino de vestir",
+    description: "Sobrios por fuera. Audaces por dentro.",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
